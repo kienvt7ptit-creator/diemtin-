@@ -321,8 +321,10 @@ const S6: React.FC = () => {
         <Dim to={0.4} />
         <KeywordStack kicker="CHỦ ĐẦU TƯ" keyword="GAMUDA LAND" color={COLORS.teal} script="Malaysia" dur={len} top={340}
           sub="Thuộc tập đoàn Gamuda Berhad" />
-        <NewsCard src="gcp/news_tt1.jpg" ratio={1000 / 403} start={f(2.6)} dur={sceneLen(6) - f(2.6)} top={1060} width={960}
+        <NewsCard src="gcp/news_tt1.jpg" ratio={1000 / 403} start={f(2.4)} dur={f(3.0)} top={1060} width={960}
           source="Nguồn: Báo Tuổi Trẻ (tuoitre.vn)" />
+        <FlyCard src="gcp/gc2_progress.jpg" top={1020} start={f(5.5)} w={980} ratio={2000 / 940}
+          label="Tiến độ thực tế tháng 11/2026 · Tòa A · B · C đang thi công" />
       </>}>
       <MapPin x={P14[0]} y={P14[1]} stem={70}><Badge title="GAMUDA CITY" sub=">270 ha · Nam Hà Nội" /></MapPin>
     </MapCamera>
