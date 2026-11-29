@@ -184,7 +184,9 @@ const S3: React.FC = () => {
     { f: len, x: 1650, y: 2640, zoom: 0.75, tilt: 30, rotate: 6 },
   ];
   return (
-    <MapCamera background={SKY} src={Z17.src} mapW={Z17.w} mapH={Z17.h} keys={k}>
+    <MapCamera background={SKY} src={Z17.src} mapW={Z17.w} mapH={Z17.h} keys={k}
+      overlay={<FlyCard src="gcp/gc2_saban.jpg" top={1010} start={f(8.6)} w={900} ratio={542 / 400}
+        label="Sa bàn: nút giao Tứ Hiệp · Vành đai 3 · Tam Trinh" />}>
       <Site />
       <Ring x={SITE[0]} y={SITE[1] - 10} r={70} start={f(0.4)} />
       <DrawPath id="vd3" d={VD3} mapW={Z17.w} mapH={Z17.h} start={f(0.2)} dur={f(1.0)} color="#FF9F1C" width={9} fill="none"
@@ -207,7 +209,7 @@ const S4: React.FC = () => {
   ];
   return (
     <MapCamera background={SKY} src={Z17.src} mapW={Z17.w} mapH={Z17.h} keys={k}
-      overlay={<FlyCard src="gcp/render.jpg" top={1000} start={f(4.6)} label="Phối cảnh dự án (minh hoạ)" />}>
+      overlay={<FlyCard src="gcp/gc2_hero.jpg" top={1000} start={f(4.6)} ratio={1190 / 620} label="Phối cảnh Central Park · Ảnh: Gamuda Land" />}>
       <Site />
       <Sequence durationInFrames={f(4.4)} layout="none">
         <GroundText x={1560} y={2905} start={6} lines={[{ t: "TỌA ĐỘ", color: "#FFFFFF", size: 84 }, { t: "XANH HIẾM CÓ", color: "#FFB02E", size: 90 }]} />
@@ -270,8 +272,8 @@ const S8: React.FC = () => {
           </Sequence>
         );
       })}
-      <Sequence durationInFrames={f(2.4)} layout="none">
-        <KeywordStack kicker="HƠN 40 TIỆN ÍCH" keyword="CHUẨN RESORT" color={COLORS.yellow} dur={f(2.4)} top={1080} />
+      <Sequence durationInFrames={f(1.95)} layout="none">
+        <KeywordStack kicker="HƠN 40 TIỆN ÍCH" keyword="CHUẨN RESORT" color={COLORS.yellow} dur={f(1.95)} top={1080} />
       </Sequence>
     </>
   );
@@ -297,8 +299,10 @@ const S5: React.FC = () => {
       overlay={<>
         <Dim to={0.22} />
         <Stat start={f(0.2)} value="2.600+" label="CĂN HỘ · 3 TÒA CHUNG CƯ" top={250} color={COLORS.yellow} />
-        <NewsCard src="gcp/news_tt2a.jpg" ratio={960 / 972} start={f(2.8)} dur={len - f(2.8)} top={1010} width={900}
+        <NewsCard src="gcp/news_tt2a.jpg" ratio={960 / 972} start={f(2.6)} dur={f(3.9)} top={1010} width={900}
           source="Nguồn: Báo Tuổi Trẻ (tuoitre.vn)" />
+        <FlyCard src="gcp/gc2_units.jpg" top={1000} start={f(6.6)} w={940} ratio={578 / 412}
+          label="Studio 35,8–39,3 m² · 1PN 41,9–45,2 m² · 2PN 60,9–73,6 m² (thông thuỷ)" />
       </>}>
       <Site />
     </MapCamera>
