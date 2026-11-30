@@ -15,7 +15,7 @@ const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const PHONE = "0983.773.316";
 
 // Thời lượng từng câu (giây) – cập nhật theo file giọng thật.
-export const DUR = [5.2, 6.6, 17.0, 8.2, 9.0, 7.2, 7.0];
+export const DUR = [6.18, 6.21, 19.26, 7.58, 9.68, 6.67, 6.24];
 const LEAD = 0.15, GAP = 0.12, OUTRO = 2.2;
 const starts: number[] = [];
 {
@@ -96,24 +96,24 @@ const S3: React.FC = () => {
   const k: CamKey[] = [
     { f: 0, x: 1700, y: 2650, zoom: 0.55, tilt: 15 },
     { f: f(5), x: 1760, y: 2600, zoom: 0.9, tilt: 35, rotate: -8 },
-    { f: f(10.5), x: 1700, y: 2700, zoom: 0.6, tilt: 20 },
+    { f: f(11.2), x: 1700, y: 2700, zoom: 0.6, tilt: 20 },
     { f: L, x: 1950, y: 2750, zoom: 0.62, tilt: 25, rotate: 6 },
   ];
   return (
     <MapCamera background={SKY} src={Z17.src} mapW={Z17.w} mapH={Z17.h} keys={k}
       overlay={<>
-        <Sequence durationInFrames={f(10.4)} layout="none">
-          <KeywordStack kicker="ĐANG VẬN HÀNH" keyword="CÁT LINH – HÀ ĐÔNG" color={COLORS.teal} dur={f(10.4)} top={300} sub="Tàu điện trên cao chạy dọc Nguyễn Trãi" />
+        <Sequence durationInFrames={f(11.1)} layout="none">
+          <KeywordStack kicker="ĐANG VẬN HÀNH" keyword="CÁT LINH – HÀ ĐÔNG" color={COLORS.teal} dur={f(11.1)} top={300} sub="Tàu điện trên cao chạy dọc Nguyễn Trãi" />
         </Sequence>
-        <Sequence from={f(6.5)} durationInFrames={f(4)} layout="none">
+        <Sequence from={f(6.3)} durationInFrames={f(4.8)} layout="none">
           <div style={{ position: "absolute", top: 1150, left: 60, right: 60, textAlign: "center" }}>
-            <BlurIn dur={f(4)}><span style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 54, color: "#F6DE6E", textShadow: "0 4px 14px #000" }}>
+            <BlurIn dur={f(4.8)}><span style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 54, color: "#F6DE6E", textShadow: "0 4px 14px #000" }}>
               Nội Bài · Ocean City ≈ 30 PHÚT</span></BlurIn>
             <div style={{ fontFamily: "Be Vietnam Pro", fontSize: 28, color: "#fff", textShadow: "0 2px 8px #000" }}>qua Vành đai 2,5 và Vành đai 3</div>
           </div>
         </Sequence>
-        <Sequence from={f(10.6)} layout="none">
-          <KeywordStack kicker="TƯƠNG LAI · DỰ KIẾN 2030" keyword="METRO SỐ 10" color={COLORS.yellow} dur={L - f(10.6)} top={300}
+        <Sequence from={f(11.2)} layout="none">
+          <KeywordStack kicker="TƯƠNG LAI · DỰ KIẾN 2030" keyword="METRO SỐ 10" color={COLORS.yellow} dur={L - f(11.2)} top={300}
             sub="Tuyến vành đai chạy theo Vành đai 2,5" />
         </Sequence>
       </>}>
@@ -123,7 +123,7 @@ const S3: React.FC = () => {
       <MapPin x={ST_THUONG_DINH[0]} y={ST_THUONG_DINH[1]} start={f(2.0)} stem={60}><Station name="Ga Thượng Đình" /></MapPin>
       <MapPin x={ST_VD3[0]} y={ST_VD3[1]} start={f(2.6)} stem={60}><Station name="Ga Vành Đai 3" /></MapPin>
       <MapPin x={ST_NEXT[0]} y={ST_NEXT[1]} start={f(3.1)} stem={60}><Station name="Ga Vành Đai 2,5" /></MapPin>
-      <Sequence from={f(10.6)} layout="none">
+      <Sequence from={f(11.2)} layout="none">
         <DrawPath id="m10" d={VD25} mapW={Z17.w} mapH={Z17.h} start={0} dur={f(1.4)} color="#FF5D8F" width={10} fill="none"
           label="METRO SỐ 10 (QUY HOẠCH)" labelColor="#FFD1E0" labelSize={34} />
       </Sequence>
