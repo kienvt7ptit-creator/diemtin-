@@ -54,7 +54,7 @@ export const timeline = (dur: number[]) => {
 };
 export const projectFrames = (c: ProjectConfig) => f(timeline(c.dur).total);
 
-const Badge: React.FC<{ title: string; sub?: string; bg?: string }> = ({ title, sub, bg = "linear-gradient(#1b2b4a,#0d1626)" }) => (
+export const Badge: React.FC<{ title: string; sub?: string; bg?: string }> = ({ title, sub, bg = "linear-gradient(#1b2b4a,#0d1626)" }) => (
   <div style={{ background: bg, border: "3px solid #E9C46A", borderRadius: 16, padding: "12px 22px", textAlign: "center",
     boxShadow: "0 10px 28px rgba(0,0,0,.55), 0 0 18px rgba(233,196,106,.45)", whiteSpace: "nowrap" }}>
     <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 32, color: "#F6DE6E", letterSpacing: "0.04em", lineHeight: 1.25 }}>{title}</div>
@@ -63,7 +63,7 @@ const Badge: React.FC<{ title: string; sub?: string; bg?: string }> = ({ title, 
 );
 
 /** Wordmark dự án đứng trên khu đất (Billboard). */
-const NameMark: React.FC<{ name: string; line: string; scale?: number }> = ({ name, line, scale = 1 }) => (
+export const NameMark: React.FC<{ name: string; line: string; scale?: number }> = ({ name, line, scale = 1 }) => (
   <div style={{ textAlign: "center", transform: `scale(${scale})`, transformOrigin: "50% 100%",
     filter: "drop-shadow(0 0 10px rgba(255,255,255,.5)) drop-shadow(0 6px 20px rgba(0,0,0,.6))" }}>
     <div style={{ fontFamily: "Cormorant Garamond", fontWeight: 600, fontSize: 76, letterSpacing: "0.12em", color: "#fff",
@@ -74,12 +74,12 @@ const NameMark: React.FC<{ name: string; line: string; scale?: number }> = ({ na
   </div>
 );
 
-const Dim: React.FC<{ to?: number; at?: number }> = ({ to = 0.5, at = 0 }) => {
+export const Dim: React.FC<{ to?: number; at?: number }> = ({ to = 0.5, at = 0 }) => {
   const fr = useCurrentFrame();
   return <AbsoluteFill style={{ background: "#000", opacity: interpolate(fr, [at, at + 8], [0, to], cl) }} />;
 };
 
-const CenterHook: React.FC<{ a: string; b: string; dur: number; top?: number }> = ({ a, b, dur, top = 690 }) => {
+export const CenterHook: React.FC<{ a: string; b: string; dur: number; top?: number }> = ({ a, b, dur, top = 690 }) => {
   const fr = useCurrentFrame();
   const p = interpolate(fr, [0, 8, dur - 6, dur], [0, 1, 1, 0], cl);
   const bl = interpolate(fr, [0, 8], [14, 0], cl);
@@ -93,7 +93,7 @@ const CenterHook: React.FC<{ a: string; b: string; dur: number; top?: number }> 
   );
 };
 
-const FlyCard: React.FC<{ src: string; top: number; start: number; label?: string; w?: number }> = ({ src, top, start, label, w = 940 }) => {
+export const FlyCard: React.FC<{ src: string; top: number; start: number; label?: string; w?: number }> = ({ src, top, start, label, w = 940 }) => {
   const fr = useCurrentFrame() - start;
   if (fr < 0) return null;
   const p = interpolate(fr, [0, 9], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
@@ -109,7 +109,7 @@ const FlyCard: React.FC<{ src: string; top: number; start: number; label?: strin
   );
 };
 
-const Photo: React.FC<{ src: string; len: number; kicker: string; label: string; i: number }> = ({ src, len, kicker, label, i }) => {
+export const Photo: React.FC<{ src: string; len: number; kicker: string; label: string; i: number }> = ({ src, len, kicker, label, i }) => {
   const fr = useCurrentFrame();
   const p = interpolate(fr, [0, 7], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
   const dir = i % 2 === 0 ? 1 : -1;
@@ -131,7 +131,7 @@ const Photo: React.FC<{ src: string; len: number; kicker: string; label: string;
 };
 
 /** Danh sách kết nối (thời gian di chuyển) trượt vào lần lượt. */
-const TravelChips: React.FC<{ items: { small: string; big: string }[]; every: number; top?: number }> = ({ items, every, top = 1000 }) => {
+export const TravelChips: React.FC<{ items: { small: string; big: string }[]; every: number; top?: number }> = ({ items, every, top = 1000 }) => {
   const fr = useCurrentFrame();
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top }}>
