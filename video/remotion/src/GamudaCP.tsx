@@ -399,7 +399,7 @@ const SFX: { at: number; src: string; vol: number }[] = [
 export const GamudaCP: React.FC = () => {
   const total = f(TOTAL_S);
   const padVol = (fr: number) =>
-    interpolate(fr, [0, 15, total - f(OUTRO), total - f(OUTRO) + 12, total - 25, total], [0, 0.2, 0.2, 0.42, 0.42, 0], {
+    interpolate(fr, [0, 15, total - f(OUTRO), total - f(OUTRO) + 12, total - 25, total], [0, 0.07, 0.07, 0.28, 0.28, 0], {
       extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000" }}>
@@ -425,7 +425,7 @@ export const GamudaCP: React.FC = () => {
           <Audio src={staticFile(s.src)} volume={s.vol} />
         </Sequence>
       ))}
-      <Audio src={staticFile("gcp/pad.wav")} volume={padVol} />
+      <Audio src={staticFile("gcp/bgm.mp3")} volume={padVol} />
     </AbsoluteFill>
   );
 };
