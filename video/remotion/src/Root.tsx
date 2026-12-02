@@ -10,6 +10,7 @@ import { GamudaCP, GAMUDA_FRAMES } from "./GamudaCP";
 import { ProjectFly, projectFrames } from "./masterise/ProjectFly";
 import { GC, OP, EP, SG } from "./masterise/configs";
 import { SG3, SG3_FRAMES } from "./masterise/SG3";
+import { TheGrand, TG_FRAMES } from "./can/TheGrand";
 
 loadFxFonts();
 
@@ -53,6 +54,7 @@ export const Root: React.FC = () => (
   <>
     <Composition id="KienDemo" component={KienDemo} durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="MapDemo" component={MapDemo} durationInFrames={360} fps={30} width={1080} height={1920} />
+    <Composition id="TheGrandHangBai" component={TheGrand} durationInFrames={TG_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GamudaCP" component={GamudaCP} durationInFrames={GAMUDA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HanoiSeasonsGardenV3" component={SG3} durationInFrames={SG3_FRAMES} fps={30} width={1080} height={1920} />
     {[["MasteriGrandCoast", GC], ["LumiereOrientPearl", OP], ["LumiereEssencePeak", EP], ["HanoiSeasonsGarden", SG]].map(([id, c]) => (

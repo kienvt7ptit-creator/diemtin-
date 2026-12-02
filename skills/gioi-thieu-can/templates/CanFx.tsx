@@ -20,24 +20,25 @@ export const beatGrid = (bpm: number, firstBeat: number, fps = 30) => {
 };
 
 /* ───────── 1. Chữ hook bật theo từng từ (kinetic) ───────── */
-export type Word = { text: string; at: number; x: number; y: number; size: number; color?: string; font?: string; tilt?: number };
+export type Word = { text: string; at: number; x: number; y: number; size: number; color?: string; font?: string; tilt?: number; until?: number; weight?: number; italic?: boolean };
 /** Từng từ bật lên đúng lúc nói (at = frame), chữ to có khối 3D, hiện 1–3 từ một lúc.
  *  subject: ảnh người đã tách nền (PNG) đặt ĐÈ lên chữ → chữ nằm SAU người. */
-export const KineticWords: React.FC<{ words: Word[]; hold?: number; subject?: React.ReactNode }> = ({ words, hold = 14, subject }) => {
+export const KineticWords: React.FC<{ words: Word[]; hold?: number; subject?: React.ReactNode; depth?: string }> = ({ words, hold = 14, subject, depth: dc = "20,60,110" }) => {
   const fr = useCurrentFrame();
   return (
     <AbsoluteFill>
       {words.map((w, i) => {
         const next = words[i + 1]?.at ?? w.at + 30;
         const life = fr - w.at;
-        if (life < 0 || fr > Math.max(next, w.at + hold) + 4) return null;
+        const end = w.until ?? Math.max(next, w.at + hold);
+        if (life < 0 || fr > end + 4) return null;
         const pop = interpolate(life, [0, 4, 7], [1.45, 0.94, 1], { ...cl, easing: Easing.out(Easing.back(2)) });
-        const out = interpolate(fr, [Math.max(next, w.at + hold), Math.max(next, w.at + hold) + 4], [1, 0], cl);
+        const out = interpolate(fr, [end, end + 4], [1, 0], cl);
         const blur = interpolate(life, [0, 4], [10, 0], cl);
-        const depth = Array.from({ length: 6 }, (_, k) => `${k + 1}px ${k + 1}px 0 rgba(20,60,110,${0.9 - k * 0.1})`).join(",");
+        const depth = Array.from({ length: 6 }, (_, k) => `${k + 1}px ${k + 1}px 0 rgba(${dc},${0.9 - k * 0.1})`).join(",");
         return (
           <div key={i} style={{ position: "absolute", left: w.x, top: w.y, transform: `translate(-50%,-50%) scale(${pop}) rotate(${w.tilt ?? 0}deg)`,
-            opacity: out, filter: `blur(${blur}px)`, fontFamily: w.font ?? "Montserrat", fontWeight: 900, fontSize: w.size,
+            opacity: out, filter: `blur(${blur}px)`, fontFamily: w.font ?? "Montserrat", fontWeight: w.weight ?? 900, fontStyle: w.italic ? "italic" : "normal", fontSize: w.size,
             color: w.color ?? "#EAF6FF", textShadow: `${depth}, 0 14px 30px rgba(0,0,0,.45)`, whiteSpace: "nowrap", lineHeight: 1.25 }}>
             {w.text}
           </div>
