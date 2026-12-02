@@ -51,6 +51,7 @@ export const GC: ProjectConfig = {
   ],
   newsRatio: 960 / 498,
   dur: [7.22, 7.3, 11.44, 7.34, 8.84, 10.74, 4.42],
+  music: "miracle",
   footprints: Object.values(GC_PLAN).map((pts) => ({ pts: gcMap(pts), h: 76 })),
   lake: { d: "M1221,2483 L1391,2468 L1421,2558 L1461,2728 L1491,2908 L1291,2908 L1181,2728 Z", label: [1330, 2620],
     small: "Đối diện", big: "HỒ WONDER WAVE PARK" },

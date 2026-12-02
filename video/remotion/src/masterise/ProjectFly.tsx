@@ -1,6 +1,7 @@
 // Khuôn video map flying dùng chung cho các dự án (skill baymapAI, chuẩn Gamuda v6 + Palm River).
 // Mỗi dự án chỉ khai báo một ProjectConfig: toạ độ trên ảnh vệ tinh, ranh lô đất, số liệu, ảnh, bài báo, thời lượng voice.
 import React from "react";
+import { MusicBed, TRACKS, offsetForClimax } from "../kien/MusicBed";
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { MapCamera, MapPin, Callout, Arc, CamKey, Tower3D, ParcelGlow, Billboard, Ring, GroundText, NewsCard, DipBlack, Prism3D, TraceZone } from "../kien/MapFx";
 import { KeywordStack, NumberRoll, TypeOn, BlurIn, COLORS } from "../kien/TextFx";
@@ -21,6 +22,7 @@ export type ProjectConfig = {
   photos: { src: string; kicker: string; label: string }[]; // ảnh dự án (cảnh quan, tiện ích)
   newsRatio: number; // tỉ lệ ảnh {key}_news.jpg
   dur: number[]; // thời lượng 7 đoạn voice (giây, sau khi tăng tốc)
+  music?: keyof typeof TRACKS; // nhạc nền trong kho (references/nhac-nen.md); bỏ trống = pad cũ
   // --- tuỳ chọn ---
   footprints?: { pts: [number, number][]; h: number }[]; // khối nhà theo đúng hình chiếu (toạ độ z17) – thay cho towers
   lake?: { d: string; label: [number, number]; small: string; big: string }; // khoanh mặt nước/cảnh quan ở cảnh 4 (z17)
@@ -359,7 +361,12 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
       {SFX.map((s, i) => (
         <Sequence key={`sfx${i}`} from={f(s.at)}><Audio src={staticFile(s.src)} volume={s.vol} /></Sequence>
       ))}
-      <Audio src={staticFile("gcp/pad.wav")} volume={padVol} />
+      {c.music ? (
+        <MusicBed track={TRACKS[c.music]} offset={offsetForClimax(TRACKS[c.music], starts[6])} ctaAt={starts[6]}
+          voice={c.dur.map((d, i) => ({ from: starts[i], to: starts[i] + d }))} />
+      ) : (
+        <Audio src={staticFile("gcp/pad.wav")} volume={padVol} />
+      )}
     </AbsoluteFill>
   );
 };
