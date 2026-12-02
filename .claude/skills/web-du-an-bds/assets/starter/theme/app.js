@@ -16,7 +16,10 @@
       const q = new URLSearchParams(location.search);
       sessionStorage.setItem(SRC_KEY, JSON.stringify({
         utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "",
-        utm_campaign: q.get("utm_campaign") || "", landing: location.pathname, referrer: document.referrer || ""
+        utm_campaign: q.get("utm_campaign") || "", utm_content: q.get("utm_content") || "",
+        gclid: q.get("gclid") || "", gbraid: q.get("gbraid") || "", wbraid: q.get("wbraid") || "",
+        fbclid: q.get("fbclid") || "", ttclid: q.get("ttclid") || "",
+        landing: location.pathname, referrer: document.referrer || ""
       }));
     }
   } catch (e) {}

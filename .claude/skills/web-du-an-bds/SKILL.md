@@ -1,6 +1,6 @@
 ---
 name: web-du-an-bds
-description: Dựng website tư vấn dự án bất động sản theo phong cách cao cấp (nền kem, chữ serif, thẻ bo tròn, form lead → Google Sheet + Telegram + Zalo) kèm blog SEO đăng 1–2 bài/ngày tự động, sitemap, schema, IndexNow, để lên top Google không cần chạy quảng cáo. Dùng khi người dùng nói: làm web dự án, landing page bất động sản, web tư vấn căn hộ, hệ thống lead số, SEO web dự án, đăng tin hằng ngày, viết bài SEO dự án, lên lịch đăng bài, kế hoạch từ khóa, web lên top không chạy ads, thay thông tin dự án mới vào web — kể cả khi chỉ gửi brochure/ảnh dự án và bảo "làm web cho dự án này".
+description: Dựng website tư vấn dự án bất động sản theo phong cách cao cấp (nền kem, chữ serif, thẻ bo tròn, form lead → Google Sheet + Telegram + Zalo) kèm blog SEO đăng 1–2 bài/ngày tự động, sitemap, schema, IndexNow, để lên top Google không cần chạy quảng cáo. Dùng khi người dùng nói: làm web dự án, landing page bất động sản, web tư vấn căn hộ, hệ thống lead số, SEO web dự án, đăng tin hằng ngày, viết bài SEO dự án, lên lịch đăng bài, kế hoạch từ khóa, web lên top không chạy ads, thay thông tin dự án mới vào web, CRM khách hàng, quét Facebook/YouTube/TikTok tìm khách, phân biệt khách QC hay organic, nhắc chăm khách, báo cáo nguồn khách — kể cả khi chỉ gửi brochure/ảnh dự án và bảo "làm web cho dự án này".
 ---
 
 # Web dự án BĐS + hệ thống Lead số + SEO hằng ngày
@@ -9,7 +9,7 @@ Bộ khung dùng chung: mỗi người thay thông tin của mình + dự án v�
 
 Gồm 3 phần chạy cùng nhau:
 1. **Web dự án** (1 trang, đầy đủ: hero + thẻ chuyên viên, tổng quan, vị trí, mặt bằng tổng thể, tiện ích, mặt bằng căn hộ tương tác, bàn giao, phương án thanh toán, tin mới, hỏi đáp, form lead).
-2. **Hệ thống lead**: form → Google Sheet (lưu nguồn UTM, trang phát sinh lead) → báo Telegram tức thì → màn hình chuyển Zalo; nút gọi nổi; đo GA4 `generate_lead`, `click_call`, `click_zalo`; báo cáo lead theo nguồn mỗi tuần.
+2. **Hệ thống lead + mini CRM** (`assets/starter/integrations/crm/`): form web + quét Facebook (form QC, comment bài QC/thường, Messenger) + comment YouTube + nhập tay TikTok/Zalo → Google Sheet, tự phân loại QC/Organic theo kênh, nhắc chăm theo mức A (mỗi ngày) · B (3 ngày) · C (5 ngày) · D (10 ngày) · E (20 ngày), báo cáo Telegram hằng ngày, mini app trên điện thoại. Bản đơn giản: form → Google Sheet (lưu nguồn UTM, trang phát sinh lead) → báo Telegram tức thì → màn hình chuyển Zalo; nút gọi nổi; đo GA4 `generate_lead`, `click_call`, `click_zalo`; báo cáo lead theo nguồn mỗi tuần.
 3. **Máy SEO**: blog `/tin-tuc/`, 1–2 bài/ngày hẹn giờ tự đăng, lint SEO từng bài, schema (RealEstateAgent, FAQPage, BlogPosting, Breadcrumb), sitemap, RSS, llms.txt, IndexNow, GitHub Actions build + deploy mỗi sáng/chiều.
 
 Bộ khung nằm ở `assets/starter/` (cạnh file này). Đọc `assets/starter/README.md` để biết cấu trúc.
@@ -40,6 +40,14 @@ Khi người dùng nói "viết bài hôm nay", "lên lịch tuần này", "đă
 6. Nhắc người dùng: bài quan trọng (bảng giá tháng, chính sách mới) → vào Search Console → Kiểm tra URL → "Yêu cầu lập chỉ mục"; chia sẻ link lên Facebook/Zalo OA/Google Business Profile.
 
 Tuỳ chọn tự động hoá hoàn toàn: `scripts/generate-post.mjs` gọi Claude API viết nháp (mặc định `status: draft` để người duyệt). Bật trên GitHub Actions bằng biến `AI_DRAFTS=1` + secret `ANTHROPIC_API_KEY`. Khuyến nghị luôn có người đọc lại trước khi đổi sang `publish` — nội dung AI hàng loạt không qua biên tập dễ bị Google đánh giá "scaled content" và hạ thứ hạng cả site.
+
+## Quy trình D — Cài mini CRM chăm khách
+Khi người dùng muốn quản lý khách, biết khách từ QC hay organic, nhắc chăm khách:
+1. Làm theo `assets/starter/integrations/crm/README.md`: 5 file Apps Script, chạy `setup`, điền token Telegram/Facebook/YouTube, triển khai web app, dán URL vào `lead.endpoint`.
+2. TikTok (hộp thư, Leads Center) và các trang web cần đăng nhập → cài **bộ quét trên máy tính** `assets/starter/integrations/local-scanner/` (Playwright + phiên đăng nhập lưu sẵn, đặt lịch 8:00/14:00, đẩy về CRM bằng `src_key`). Nhắc rủi ro điều khoản nền tảng, giữ tần suất thấp, không chia sẻ thư mục `profile/`. Zalo cá nhân không có API → nhập tay; Messenger không phân biệt được QC/organic → hỏi khách khi gọi rồi sửa nguồn trên mini app.
+3. Nhắc gắn UTM cho mọi quảng cáo trỏ về web (`utm_medium=paid`) và bật tự động gắn thẻ Google Ads, không thì CRM không phân loại được QC.
+4. Muốn đổi chu kỳ nhắc → sửa `CRM.LEVELS` trong `Code.gs`. Thêm từ khoá nhận diện khách có nhu cầu → `CRM.INTENT_WORDS`.
+5. Khi người dùng dán báo cáo CRM/Telegram: phân tích nguồn nào ra khách A/B, đề xuất dồn nội dung/ngân sách, gợi ý kịch bản gọi cho từng mức.
 
 ## Quy trình C — Rà soát SEO hằng tuần (thứ Hai)
 

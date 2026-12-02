@@ -1,0 +1,11 @@
+{
+  "name": "crm-local-scanner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "node scan.mjs login",
+    "scan": "node scan.mjs",
+    "test-run": "node scan.mjs --dry"
+  },
+  "dependencies": { "playwright": "^1.49.0" }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM khách hàng</title>
+<style>
+:root{--bg:#F6F3EC;--bg2:#EEEAE0;--paper:#fff;--ink:#12212A;--ink2:#3E4A50;--muted:#7D8487;--line:rgba(18,33,42,.1);--accent:#1E6B70;--soft:#DCEAE8;--gold:#C9A86A;--red:#B4534F;
+--A:#C2410C;--B:#D97706;--C:#CA8A04;--D:#2563EB;--E:#9CA3AF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:400 24px/1.1 Georgia,"Noto Serif Display",serif;letter-spacing:-.01em}
+h1 em{color:var(--accent)}
+.sub{font-size:12.5px;color:var(--muted)}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kpi{background:var(--paper);border-radius:16px;padding:9px 10px;box-shadow:0 0 0 1px var(--line)}
+.kpi b{display:block;font:400 22px/1 Georgia,serif}
+.kpi span{font-size:11px;color:var(--muted)}
+.kpi.dark{background:var(--ink);color:var(--bg)}.kpi.dark span{color:rgba(246,243,236,.6)}
+main{padding:12px 14px}
+.sec-title{display:flex;align-items:center;gap:8px;margin:18px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sec-title i{width:9px;height:9px;border-radius:50%}
+.card{background:var(--paper);border-radius:20px;padding:14px 14px 12px;box-shadow:0 0 0 1px var(--line);margin-bottom:10px;position:relative}
+.card.late{box-shadow:0 0 0 1.5px var(--red)}
+.row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-weight:600;font-size:16px}
+.phone{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.bd{font-size:11.5px;padding:3px 8px;border-radius:8px;background:var(--bg);color:var(--ink2);white-space:nowrap}
+.bd.qc{background:#FDE8D8;color:#9A3412}.bd.org{background:var(--soft);color:var(--accent)}.bd.ref{background:#EDE9FE;color:#5B21B6}.bd.unk{background:#F3F4F6;color:#6B7280}
+.bd.lv{color:#fff;font-weight:600}
+.bd.late{background:#FBE4E3;color:var(--red);font-weight:600}
+.note{font-size:13.5px;color:var(--ink2);margin-top:8px;padding-left:10px;border-left:2px solid var(--line);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;gap:8px;margin-top:11px}
+.acts a,.acts button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none}
+.call{background:var(--ink);color:var(--bg)}
+.zalo{background:#0068FF;color:#fff}
+.log{background:var(--soft);color:var(--accent)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+nav.tabs{position:fixed;left:10px;right:10px;bottom:10px;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;box-shadow:0 12px 30px -12px rgba(18,33,42,.35),0 0 0 1px var(--line);padding:6px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:16px;font-size:11px;color:var(--muted);position:relative}
+nav.tabs button b{font-size:18px;line-height:1.1}
+nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+nav.tabs .dot{position:absolute;top:2px;right:12%;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;line-height:18px;padding:0 5px}
+.search{display:flex;gap:8px}
+.search input{flex:1}
+input,select,textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+textarea{min-height:84px;resize:vertical}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-bottom:12px}
+.btn{height:46px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;padding:0 22px;width:100%}
+.btn.acc{background:var(--accent)}
+/* bottom sheet */
+.shade{position:fixed;inset:0;background:rgba(10,18,22,.45);z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-radius:26px 26px 0 0;max-height:92dvh;overflow:auto;padding:10px 16px 24px;transform:translateY(105%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.open .shade{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper);font-size:13.5px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.lvl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lvl button{border-radius:14px;padding:8px 4px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+.lvl button b{display:block;font-size:18px}
+.lvl button span{font-size:10.5px;color:var(--muted)}
+.lvl button[aria-pressed=true]{color:#fff;box-shadow:none}.lvl button[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 2px 14px}
+.hist{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.hist div{font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
+.hist time{color:var(--muted);font-size:12px;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:all .35s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:8px 0 4px}
+.stat-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Khách <em>hôm nay</em></h1><div class="sub" id="today"></div></div>
+    <button class="icon-btn" id="reload" aria-label="Tải lại"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+  </div>
+  <div class="kpis">
+    <div class="kpi dark"><b id="kUn">–</b><span>Chưa gọi</span></div>
+    <div class="kpi"><b id="kDue">–</b><span>Cần chăm</span></div>
+    <div class="kpi"><b id="kHot">–</b><span>Khách nét</span></div>
+    <div class="kpi"><b id="kNew">–</b><span>Mới 24h</span></div>
+  </div>
+</header>
+<main id="view"><div class="empty"><span class="spin"></span> Đang tải…</div></main>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="today" aria-selected="true"><b>☎️</b>Hôm nay<span class="dot" id="dotToday" hidden></span></button>
+  <button role="tab" data-t="hot" aria-selected="false"><b>🔥</b>Khách nét</button>
+  <button role="tab" data-t="find" aria-selected="false"><b>🔎</b>Tìm</button>
+  <button role="tab" data-t="add" aria-selected="false"><b>＋</b>Thêm</button>
+  <button role="tab" data-t="stats" aria-selected="false"><b>📊</b>Nguồn</button>
+</nav>
+
+<div class="shade" id="shade"></div>
+<section class="sheet" id="sheet" aria-modal="true" role="dialog"></section>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "<?= key ?>";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let D = null, tab = "today", cur = null;
+const COLORS = { A: "var(--A)", B: "var(--B)", C: "var(--C)", D: "var(--D)", E: "var(--E)" };
+const call = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](KEY, ...a));
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); };
+const lvCode = v => String(v || "").trim().charAt(0).toUpperCase();
+const lvObj = v => (D.levels || []).find(l => l.code === lvCode(v));
+const dd = iso => { if (!iso) return ""; const d = new Date(iso); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2); };
+const ago = iso => { if (!iso) return ""; const h = Math.round((Date.now() - new Date(iso)) / 36e5); return h < 24 ? h + " giờ" : Math.round(h / 24) + " ngày"; };
+$("#today").textContent = new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+
+function srcCls(t) { return t === "QC" ? "qc" : t === "Organic" ? "org" : t === "Giới thiệu" ? "ref" : "unk"; }
+function card(k, extra) {
+  const lv = lvObj(k["Mức quan tâm"]);
+  const zalo = k["SĐT"] ? "https://zalo.me/" + k["SĐT"] : "";
+  return `<article class="card ${k._late > 0 ? "late" : ""}" data-id="${esc(k.ID)}">
+    <div class="row1"><div><div class="name">${esc(k["Họ tên"])}</div><div class="phone">${esc(k["SĐT"] || "Chưa có SĐT")}</div></div>
+      ${lv ? `<span class="bd lv" style="background:${COLORS[lv.code]}">${lv.code}</span>` : `<span class="bd">Chưa phân loại</span>`}</div>
+    <div class="badges">
+      <span class="bd ${srcCls(k["Loại nguồn"])}">${esc(k["Kênh"])} · ${esc(k["Loại nguồn"])}</span>
+      <span class="bd">${esc(k["Trạng thái"] || "Mới")}</span>
+      ${k._late > 0 ? `<span class="bd late">Trễ ${k._late} ngày</span>` : ""}
+      ${extra || ""}
+    </div>
+    ${k["Ghi chú gần nhất"] || k["Lời nhắn đầu"] ? `<div class="note">${esc(k["Ghi chú gần nhất"] || "“" + k["Lời nhắn đầu"] + "”")}</div>` : ""}
+    <div class="acts">
+      ${k["SĐT"] ? `<a class="call" href="tel:${esc(k["SĐT"])}">📞 Gọi</a><a class="zalo" href="${zalo}" target="_blank">Zalo</a>` : k["Link hồ sơ"] ? `<a class="call" href="${esc(k["Link hồ sơ"])}" target="_blank">↗ Mở hội thoại</a>` : ""}
+      <button class="log" data-log="${esc(k.ID)}">✍️ Ghi chăm</button>
+    </div>
+  </article>`;
+}
+function group(title, color, list, extraFn) {
+  if (!list.length) return "";
+  return `<div class="sec-title"><i style="background:${color}"></i>${esc(title)} · ${list.length}</div>` + list.map(k => card(k, extraFn && extraFn(k))).join("");
+}
+
+function render() {
+  const v = $("#view");
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
+  if (!D) return;
+  if (tab === "today") {
+    let h = group("Chưa tương tác – gọi ngay", "var(--red)", D.untouched, k => `<span class="bd">vào ${ago(k["Ngày vào"])} trước</span>`);
+    (D.levels || []).forEach(l => { h += group(`${l.name} (${l.days} ngày/lần)`, COLORS[l.code], D.due.filter(k => lvCode(k["Mức quan tâm"]) === l.code), k => k["Lần chăm cuối"] ? `<span class="bd">chăm ${ago(k["Lần chăm cuối"])} trước</span>` : ""); });
+    h += group("Chưa phân loại", "var(--muted)", D.due.filter(k => !lvObj(k["Mức quan tâm"])));
+    v.innerHTML = h || `<div class="empty">🎉 Hết việc hôm nay. Khách tiếp theo sẽ hiện theo lịch nhắc.</div>`;
+  }
+  if (tab === "hot") v.innerHTML = group("Khách nét – chăm mỗi ngày", COLORS.A, D.hot, k => `<span class="bd">nhắc ${dd(k._due)}</span>`) || `<div class="empty">Chưa có khách mức A.</div>`;
+  if (tab === "find") {
+    v.innerHTML = `<div class="search"><input id="q" placeholder="Tên, SĐT, kênh, sản phẩm…" autocomplete="off"></div><div id="res" style="margin-top:12px"></div>`;
+    let t; $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(async () => { const q = e.target.value.trim(); if (q.length < 2) { $("#res").innerHTML = ""; return; } $("#res").innerHTML = `<div class="empty"><span class="spin"></span></div>`; const r = await call("apiSearch", q); r.forEach(k => cache[k.ID] = k); $("#res").innerHTML = r.map(k => card(k, `<span class="bd">nhắc ${dd(k._due)}</span>`)).join("") || `<div class="empty">Không thấy.</div>`; }, 350); });
+    $("#q").focus();
+  }
+  if (tab === "add") {
+    v.innerHTML = `<form id="addF" style="margin-top:6px">
+      <label class="f">Họ tên<input name="name" required></label>
+      <label class="f">Số điện thoại<input name="phone" inputmode="tel"></label>
+      <label class="f">Kênh<select name="channel">${D.channels.map(c => `<option>${c}</option>`).join("")}</select></label>
+      <label class="f">Nguồn<select name="type">${D.sourceTypes.map(c => `<option>${c}</option>`).join("")}</select></label>
+      <label class="f">Chi tiết nguồn<input name="detail" placeholder="Tên chiến dịch / video / bài đăng / người giới thiệu"></label>
+      <label class="f">Sản phẩm quan tâm<input name="need"></label>
+      <label class="f">Mức quan tâm<div class="lvl" id="addLv">${lvBtns("")}</div></label>
+      <label class="f">Ghi chú<textarea name="note"></textarea></label>
+      <button class="btn acc" type="submit">Thêm khách</button></form>`;
+    bindLv($("#addLv"));
+    $("#addF").addEventListener("submit", async e => {
+      e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); f.level = $("#addLv").dataset.v || "";
+      if (!f.phone && !f.name) return;
+      const r = await call("apiAdd", f).catch(err => ({ ok: false, msg: err.message }));
+      toast(r.ok ? (r.msg || "Đã thêm " + f.name) : "Lỗi: " + r.msg); if (r.ok) { e.target.reset(); load(); }
+    });
+  }
+  if (tab === "stats") {
+    const w = D.stats.week, tot = Object.values(w.byType).reduce((a, b) => a + b, 0);
+    const scan = D.lastScan ? JSON.parse(D.lastScan) : null;
+    v.innerHTML = `<div class="card"><b>7 ngày qua: ${tot} khách</b>
+      <div class="bar">${[["QC", "#EA580C"], ["Organic", "var(--accent)"], ["Giới thiệu", "#7C3AED"], ["Chưa rõ", "#D1D5DB"]].map(([k, c]) => `<i style="flex:${w.byType[k] || 0};background:${c}"></i>`).join("")}</div>
+      <div class="badges">${Object.keys(w.byType).map(k => `<span class="bd ${srcCls(k)}">${k}: ${w.byType[k]}</span>`).join("")}</div></div>
+      <div class="card">${Object.keys(w.by).sort((a, b) => w.by[b] - w.by[a]).map(k => `<div class="stat-row"><span>${esc(k)}</span><b>${w.by[k]}</b></div>`).join("") || "Chưa có dữ liệu"}</div>
+      <div class="card"><div class="stat-row"><span>Tổng khách</span><b>${D.stats.total}</b></div><div class="stat-row"><span>Đang chăm</span><b>${D.stats.active}</b></div>
+      <div class="sub" style="margin-top:10px">${scan ? "Quét MXH lần cuối: " + new Date(scan.at).toLocaleString("vi-VN") + "<br>" + Object.keys(scan.res).map(k => esc(k) + ": " + esc(scan.res[k])).join("<br>") : "Chưa quét MXH lần nào"}</div>
+      <button class="btn" style="margin-top:12px" id="scanNow">Quét MXH ngay</button></div>`;
+    $("#scanNow").addEventListener("click", async e => { e.target.innerHTML = `<span class="spin"></span>`; try { await call("apiScanNow"); toast("Đã quét xong"); } catch (err) { toast("Lỗi: " + err.message); } load(); });
+  }
+}
+function lvBtns(sel) { return D.levels.map(l => `<button type="button" data-v="${l.code}" aria-pressed="${l.code === lvCode(sel)}" style="${l.code === lvCode(sel) ? "background:" + COLORS[l.code] : ""}"><b>${l.code}</b><span>${l.days}n/lần</span></button>`).join(""); }
+function bindLv(box) {
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; box.dataset.v = b.dataset.v;
+    box.querySelectorAll("button").forEach(x => { const on = x === b; x.setAttribute("aria-pressed", on); x.style.background = on ? COLORS[x.dataset.v] : ""; });
+    const h = $("#lvHint"); if (h) h.textContent = D.levels.find(l => l.code === b.dataset.v).name + " → nhắc lại sau " + D.levels.find(l => l.code === b.dataset.v).days + " ngày"; });
+}
+
+const cache = {};
+function openLog(id) {
+  const k = cache[id]; if (!k) return; cur = k;
+  const s = $("#sheet");
+  s.innerHTML = `<div class="grab"></div>
+    <div class="row1"><div><div class="name" style="font-size:20px">${esc(k["Họ tên"])}</div><div class="phone">${esc(k["SĐT"])} · ${esc(k["Kênh"])} · ${esc(k["Chi tiết nguồn"] || "")}</div></div>
+    <button class="icon-btn" id="closeS" aria-label="Đóng">✕</button></div>
+    ${k["Lời nhắn đầu"] ? `<div class="note" style="-webkit-line-clamp:4">“${esc(k["Lời nhắn đầu"])}”</div>` : ""}
+    <div class="sec-title">Kết quả lần chăm này</div>
+    <div class="chips" id="stChips">${D.statuses.map(st => `<button type="button" class="chip" aria-pressed="${st === k["Trạng thái"]}" data-v="${esc(st)}">${esc(st)}</button>`).join("")}</div>
+    <div class="sec-title">Mức quan tâm</div>
+    <div class="lvl" id="lvBox" data-v="${lvCode(k["Mức quan tâm"])}">${lvBtns(k["Mức quan tâm"])}</div>
+    <div class="hint" id="lvHint">${lvObj(k["Mức quan tâm"]) ? lvObj(k["Mức quan tâm"]).name + " → nhắc lại sau " + lvObj(k["Mức quan tâm"]).days + " ngày" : "Chọn mức để hệ thống tự hẹn ngày nhắc"}</div>
+    <label class="f">Ghi chú cuộc gọi<textarea id="noteIn" placeholder="Khách hỏi gì, ngân sách, hẹn gì…"></textarea></label>
+    <details style="margin-bottom:12px"><summary class="sub">Hẹn ngày cụ thể / sửa nguồn</summary>
+      <label class="f" style="margin-top:10px">Hẹn gọi lại ngày<input type="date" id="nextIn"></label>
+      <label class="f">Nguồn thật (hỏi khách)<select id="srcIn"><option value="">Giữ: ${esc(k["Kênh"])} · ${esc(k["Loại nguồn"])}</option>${D.channels.flatMap(c => ["QC", "Organic", "Giới thiệu"].map(t => `<option value="${c}|${t}">${c} · ${t}</option>`)).join("")}</select></label>
+    </details>
+    <button class="btn acc" id="saveLog">Lưu</button>
+    <div class="hist" id="hist"><span class="spin"></span></div>`;
+  document.body.classList.add("open");
+  let st = k["Trạng thái"] === "Mới" ? "" : k["Trạng thái"];
+  $("#stChips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st = b.dataset.v; $("#stChips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  bindLv($("#lvBox"));
+  $("#closeS").onclick = closeLog;
+  $("#saveLog").onclick = async e => {
+    e.target.innerHTML = `<span class="spin"></span>`;
+    const src = $("#srcIn").value.split("|");
+    try {
+      await call("apiLog", { id: k.ID, status: st || "Đã gọi", level: $("#lvBox").dataset.v || "", note: $("#noteIn").value.trim(), nextDate: $("#nextIn").value || "", source: src[1] ? { channel: src[0], type: src[1] } : null });
+      toast("Đã lưu · " + k["Họ tên"]); closeLog(); load();
+    } catch (err) { toast("Lỗi: " + err.message); e.target.textContent = "Lưu"; }
+  };
+  call("apiHistory", k.ID).then(h => { $("#hist").innerHTML = "<div class='sec-title' style='margin:0 0 4px'>Lịch sử</div>" + (h.map(x => `<div><time>${new Date(x.t).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</time>${esc(x.a)} · ${esc(x.s)}${x.lv ? " · " + esc(x.lv) : ""}${x.n ? "<br>" + esc(x.n) : ""}</div>`).join("") || "<div>Chưa có</div>"); }).catch(() => $("#hist").innerHTML = "");
+}
+function closeLog() { document.body.classList.remove("open"); cur = null; }
+$("#shade").onclick = closeLog;
+document.addEventListener("click", e => { const b = e.target.closest("[data-log]"); if (b) openLog(b.dataset.log); });
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.t; render(); scrollTo(0, 0); }));
+$("#reload").onclick = () => load();
+
+async function load() {
+  try {
+    D = await call("apiBoot");
+    [...D.untouched, ...D.due, ...D.hot].forEach(k => cache[k.ID] = k);
+    $("#kUn").textContent = D.untouched.length; $("#kDue").textContent = D.due.length; $("#kHot").textContent = D.hot.length; $("#kNew").textContent = D.stats.new24;
+    const n = D.untouched.length + D.due.length; $("#dotToday").hidden = !n; $("#dotToday").textContent = n;
+    render();
+  } catch (err) { $("#view").innerHTML = `<div class="empty">Lỗi: ${esc(err.message)}</div>`; }
+}
+load();
+</script>
+</body>
+</html>

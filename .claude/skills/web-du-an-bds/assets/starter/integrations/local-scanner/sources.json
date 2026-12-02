@@ -1,0 +1,38 @@
+{
+  "_huong_dan": "Mỗi nguồn = 1 trang anh đang đăng nhập sẵn. Mở trang đó trên trình duyệt, copy URL dán vào 'url'. type: QC | Organic | Chưa rõ. Không cần dùng nguồn nào thì để enabled: false.",
+  "endpoint": "[URL web app Apps Script kết thúc bằng /exec]",
+  "key": "[CRM_KEY – chạy hàm showAppLink, lấy phần sau ?k=]",
+  "browser": "chrome",
+  "headless": false,
+  "sources": [
+    {
+      "name": "TikTok Leads Center (form QC)",
+      "enabled": true,
+      "url": "[Ads Manager → Tools → Leads Center → copy URL]",
+      "channel": "TikTok",
+      "type": "QC",
+      "origin": "tiktok_leadgen",
+      "rowSelector": "table tbody tr",
+      "needPhone": true
+    },
+    {
+      "name": "TikTok tin nhắn",
+      "enabled": true,
+      "url": "https://www.tiktok.com/messages",
+      "channel": "TikTok",
+      "type": "Chưa rõ",
+      "rowSelector": "",
+      "needPhone": false,
+      "intentOnly": true
+    },
+    {
+      "name": "Web / trang quản trị khác (vd trang rao vặt, form web khác)",
+      "enabled": false,
+      "url": "[URL trang danh sách khách/liên hệ]",
+      "channel": "Website",
+      "type": "Organic",
+      "rowSelector": "",
+      "needPhone": true
+    }
+  ]
+}

@@ -15,7 +15,8 @@ scripts/build.mjs       ← build ra dist/ (web + blog + sitemap + rss + schema)
 scripts/new-post.mjs    ← tạo khung bài từ kế hoạch từ khóa, tự xếp lịch 07:30/17:30
 scripts/generate-post.mjs ← (tuỳ chọn) Claude viết nháp
 scripts/indexnow.mjs    ← báo URL mới cho Bing/Copilot/ChatGPT search
-integrations/lead-apps-script.gs ← nhận lead về Google Sheet + Telegram
+integrations/lead-apps-script.gs ← bản đơn giản: lead về Google Sheet + Telegram
+integrations/crm/       ← mini CRM: quét Facebook/YouTube, phân loại QC/Organic, nhắc chăm A–E, mini app (xem README trong đó)
 .github/workflows/daily.yml      ← tự build + đăng bài 2 lần/ngày lên GitHub Pages
 ```
 

@@ -1,4 +1,6 @@
 /**
+ * (BẢN ĐƠN GIẢN – chỉ lưu lead.) Muốn có CRM đầy đủ: quét Facebook/YouTube, phân loại QC/Organic, nhắc chăm A–E, mini app
+ * → dùng bộ integrations/crm/ thay cho file này (xem integrations/crm/README.md).
  * NHẬN LEAD TỪ WEBSITE -> GOOGLE SHEET + BÁO TELEGRAM (miễn phí)
  * 1. Tạo Google Sheet mới -> Tiện ích mở rộng -> Apps Script -> dán toàn bộ file này.
  * 2. Project Settings -> Script properties -> thêm:
