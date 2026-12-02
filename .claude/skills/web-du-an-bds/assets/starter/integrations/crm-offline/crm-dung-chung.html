@@ -41,6 +41,12 @@ h1 em{color:var(--accent)}
 .todo button b{display:block;font-size:19px;color:var(--ink)}
 .todo button.warn b{color:var(--red)}
 .todo button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.srcrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:2px 1px 4px}.srcrow::-webkit-scrollbar{display:none}
+.srcrow .lbl{flex:none;align-self:center;font-size:12px;color:var(--muted);margin-right:2px}
+.srcrow button{flex:none;padding:7px 12px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;white-space:nowrap}
+.srcrow button b{font-variant-numeric:tabular-nums;margin-left:4px;color:var(--muted);font-weight:600}
+.srcrow button[aria-pressed=true]{background:var(--ink);color:var(--onink);box-shadow:none}.srcrow button[aria-pressed=true] b{color:inherit;opacity:.75}
+.srcrow .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 /* thanh lọc */
 .tools{display:flex;gap:8px;margin:14px 0 8px;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
 .tools input{flex:1;min-width:0;border:0;border-radius:999px;padding:11px 16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
@@ -116,6 +122,7 @@ textarea{min-height:80px;resize:vertical}
     <div><h1>Khách <em>của tôi</em></h1><div class="sub" id="today"></div><div class="status" id="status">Đang tải dữ liệu…</div></div>
     <button class="ib" id="menuBtn" aria-label="Tuỳ chọn">⋯</button>
   </header>
+  <div class="srcrow" id="srcrow" role="group" aria-label="Lọc theo nguồn khách"></div>
   <section class="dash" id="dash"></section>
   <div class="bar" id="bar"></div>
   <div class="meta" id="meta"></div>
@@ -160,11 +167,18 @@ const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("
 const setStatus = t => { $("#status").textContent = t; };
 const safeLink = u => /^https:\/\//.test(String(u || "")) ? u : "";
 
-let DB = [], F = { level: null, todo: null }, db = null, canWrite = true, loaded = false;
+let DB = [], SRC = "", F = { level: null, todo: null }, db = null, canWrite = true, loaded = false;
 const active = k => !STOP.includes(k.status);
 const untouched = k => active(k) && (!+k.count || k.status === "Mới");
 const due = k => active(k) && !untouched(k) && k.next && k.next <= TODAY;
 const late = k => due(k) && k.next < TODAY;
+const inSrc = k => !SRC || (SRC.startsWith("ch:") ? k.channel === SRC.slice(3) : k.type === SRC.slice(3));
+const base = () => DB.filter(inSrc);
+function renderSrc() {
+  const cnt = (f) => { const m = {}; DB.forEach(k => { const v = f(k) || "Khác"; m[v] = (m[v] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const btn = (v, t, n) => `<button data-src="${esc(v)}" aria-pressed="${SRC === v}">${esc(t)}<b>${n}</b></button>`;
+  $("#srcrow").innerHTML = `<span class="lbl">Nguồn</span>` + btn("", "Tất cả", DB.length) + cnt(k => k.channel).map(([c, n]) => btn("ch:" + c, c, n)).join("") + `<span class="sep"></span>` + cnt(k => k.type).map(([t, n]) => btn("ty:" + t, t, n)).join("");
+}
 
 /* ---------- lưu chung ---------- */
 async function put(k) {
@@ -183,22 +197,22 @@ async function remove(k) { if (!db || !canWrite) return false; try { await db.co
 
 /* ---------- tổng quan ---------- */
 function renderDash() {
-  const act = DB.filter(active), n = c => act.filter(k => (lvOf(k.level) || {}).code === c).length;
+  const B0 = base(), act = B0.filter(active), n = c => act.filter(k => (lvOf(k.level) || {}).code === c).length;
   $("#today").textContent = new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
-  $("#dash").innerHTML = `<button class="tile total" data-lv="" aria-pressed="${F.level === ""}"><b>${DB.length}</b><span>Tổng khách · đang chăm ${act.length}</span></button>` +
+  $("#dash").innerHTML = `<button class="tile total" data-lv="" aria-pressed="${F.level === ""}"><b>${B0.length}</b><span>${SRC ? esc(SRC.slice(3)) + " · " : "Tổng khách · "}đang chăm ${act.length}</span></button>` +
     LEVELS.map(l => `<button class="tile" data-lv="${l.code}" aria-pressed="${F.level === l.code}"><i style="background:${COLOR[l.code]}"></i><b>${n(l.code)}</b><span>${l.code} · ${l.name}</span></button>`).join("");
   const tot = act.length || 1, none = act.filter(k => !lvOf(k.level)).length;
   $("#bar").innerHTML = LEVELS.map(l => `<i style="flex:${n(l.code)};background:${COLOR[l.code]}"></i>`).join("") + (none ? `<i style="flex:${none};background:var(--N)"></i>` : "");
-  const qc = DB.filter(k => k.type === "QC").length, org = DB.filter(k => k.type === "Organic").length, won = DB.filter(k => ["Đặt cọc", "Đã mua"].includes(k.status)).length, meet = DB.filter(k => /nhà mẫu/.test(k.status)).length;
+  const qc = B0.filter(k => k.type === "QC").length, org = B0.filter(k => k.type === "Organic").length, won = B0.filter(k => ["Đặt cọc", "Đã mua"].includes(k.status)).length, meet = B0.filter(k => /nhà mẫu/.test(k.status)).length;
   $("#meta").innerHTML = `<span>Nét + quan tâm: <b>${n("A") + n("B")}</b> (${Math.round(100 * (n("A") + n("B")) / tot)}%)</span><span>Rác: <b>${n("E")}</b> (${Math.round(100 * n("E") / tot)}%)</span><span>QC <b>${qc}</b> · Organic <b>${org}</b></span><span>Hẹn/xem nhà mẫu <b>${meet}</b> · Cọc/mua <b>${won}</b></span>${none ? `<span>Chưa phân loại <b>${none}</b></span>` : ""}`;
-  const cDue = DB.filter(due).length, cLate = DB.filter(late).length, cNew = DB.filter(untouched).length;
+  const cDue = B0.filter(due).length, cLate = B0.filter(late).length, cNew = B0.filter(untouched).length;
   $("#todo").innerHTML = `<button data-todo="today" aria-pressed="${F.todo === "today"}"><b>${cDue + cNew}</b>Cần gọi hôm nay</button><button data-todo="late" class="${cLate ? "warn" : ""}" aria-pressed="${F.todo === "late"}"><b>${cLate}</b>Quá hạn chăm</button><button data-todo="new" class="${cNew ? "warn" : ""}" aria-pressed="${F.todo === "new"}"><b>${cNew}</b>Chưa gọi lần nào</button>`;
 }
 
 /* ---------- danh sách ---------- */
 function renderList() {
   const raw = $("#q").value.trim(), q = noAcc(raw), qd = raw.replace(/\D/g, "");
-  let L = DB.slice();
+  let L = base();
   if (!q && F.level) L = L.filter(k => (lvOf(k.level) || {}).code === F.level && active(k));
   if (!q && F.todo === "today") L = L.filter(k => due(k) || untouched(k));
   if (!q && F.todo === "late") L = L.filter(late);
@@ -208,8 +222,8 @@ function renderList() {
   L.sort((a, b) => s === "name" ? String(a.name).localeCompare(b.name, "vi") : s === "level" ? lvIdx(a) - lvIdx(b) || (a.next || "9").localeCompare(b.next || "9")
     : (active(b) - active(a)) || (untouched(b) - untouched(a)) || (a.next || "9").localeCompare(b.next || "9") || lvIdx(a) - lvIdx(b));
   const title = q ? "Kết quả tìm" : F.todo === "today" ? "Cần gọi hôm nay" : F.todo === "late" ? "Quá hạn chăm" : F.todo === "new" ? "Chưa gọi lần nào" : F.level ? lvOf(F.level).full + ` (${lvOf(F.level).days} ngày nhắc 1 lần)` : "Tất cả khách";
-  $("#listTitle").textContent = title + " · " + L.length;
-  $("#clearF").hidden = !(F.level || F.todo || q);
+  $("#listTitle").textContent = (SRC ? SRC.slice(3) + " · " : "") + title + " · " + L.length;
+  $("#clearF").hidden = !(F.level || F.todo || q || SRC);
   if (!loaded) { $("#list").innerHTML = `<div class="empty">Đang tải danh sách khách…</div>`; return; }
   $("#list").innerHTML = L.map(k => {
     const l = lvOf(k.level), d = k.next ? diff(k.next, TODAY) : 0;
@@ -223,7 +237,7 @@ function renderList() {
     </div>`;
   }).join("") || `<div class="empty">${DB.length ? "Không có khách nào ở mục này." : "Chưa có khách. Bấm ＋ Thêm khách hoặc ⋯ → Nhập khách."}</div>`;
 }
-function render() { renderDash(); renderList(); }
+function render() { renderSrc(); renderDash(); renderList(); }
 
 /* ---------- bảng trượt ---------- */
 function openSheet(html) { $("#sheet").innerHTML = `<div class="grab"></div>` + html; document.body.classList.add("open"); }
@@ -357,12 +371,13 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-stop]")) return;
   if (e.target.closest("[data-close]")) return closeSheet();
   const t = e.target.closest("[data-lv]"); if (t) { const v = t.dataset.lv; F = { level: F.level === v ? null : v, todo: null }; render(); return; }
+  const sb = e.target.closest("[data-src]"); if (sb) { SRC = SRC === sb.dataset.src ? "" : sb.dataset.src; render(); return; }
   const td = e.target.closest("[data-todo]"); if (td) { F = { level: null, todo: F.todo === td.dataset.todo ? null : td.dataset.todo }; render(); return; }
   const c = e.target.closest(".card"); if (c) openCustomer(c.dataset.id);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); if (e.key === "Enter" && e.target.classList && e.target.classList.contains("card")) openCustomer(e.target.dataset.id); });
 $("#shade").onclick = closeSheet;
-$("#clearF").onclick = () => { F = { level: null, todo: null }; $("#q").value = ""; render(); };
+$("#clearF").onclick = () => { F = { level: null, todo: null }; SRC = ""; $("#q").value = ""; render(); };
 $("#q").addEventListener("input", renderList);
 $("#sort").addEventListener("change", renderList);
 $("#addBtn").onclick = openAdd;
