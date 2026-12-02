@@ -138,6 +138,65 @@ const Cta: React.FC = () => {
   );
 };
 
+
+/* ───────── Chữ hook theo lời Kiên (mốc từng từ từ Whisper), chữ nằm SAU người ───────── */
+type HW = { t: number; text: string; y: number; size: number; kind: "big" | "small" | "gold" | "serif" };
+const HOOK_CARDS: { end: number; words: HW[] }[] = [
+  { end: 2.0, words: [{ t: 0.84, text: "Tôi", y: 610, size: 72, kind: "small" }, { t: 1.36, text: "KHÔNG CHẮC", y: 790, size: 130, kind: "big" }] },
+  { end: 3.22, words: [{ t: 2.0, text: "nếu mình có", y: 610, size: 72, kind: "small" }, { t: 2.64, text: "100 TỶ", y: 790, size: 200, kind: "gold" }] },
+  { end: 5.0, words: [{ t: 3.22, text: "mình sẽ mua", y: 610, size: 72, kind: "small" }, { t: 4.2, text: "CĂN HỘ", y: 795, size: 170, kind: "big" }, { t: 4.48, text: "tại đây", y: 500, size: 96, kind: "serif" }] },
+  { end: 6.6, words: [{ t: 5.0, text: "nhưng", y: 610, size: 72, kind: "small" }, { t: 5.52, text: "TÔI CHẮC CHẮN", y: 790, size: 108, kind: "big" }, { t: 6.08, text: "một điều", y: 500, size: 96, kind: "serif" }] },
+  { end: 7.74, words: [{ t: 6.6, text: "tôi muốn", y: 610, size: 72, kind: "small" }, { t: 7.28, text: "TRẢI NGHIỆM", y: 790, size: 124, kind: "big" }] },
+  { end: 10.86, words: [{ t: 7.74, text: "một lần", y: 610, size: 72, kind: "small" }, { t: 8.3, text: "SỐNG Ở ĐÂY", y: 795, size: 132, kind: "gold" }] },
+  { end: 99, words: [{ t: 10.86, text: "Còn bạn", y: 630, size: 140, kind: "serif" }, { t: 11.58, text: "thì sao?", y: 800, size: 180, kind: "gold" }] },
+];
+
+const HookText: React.FC = () => {
+  const fr = useCurrentFrame();
+  const extr = (c: string) => Array.from({ length: 9 }, (_, k) => `${k + 1}px ${k + 1}px 0 rgba(${c},${1 - k * 0.07})`).join(",");
+  return (
+    <AbsoluteFill>
+      {HOOK_CARDS.map((card, ci) => {
+        const start = Math.round(card.words[0].t * 30);
+        const end = Math.min(Math.round(card.end * 30), HOOK);
+        if (fr < start || fr > end + 5) return null;
+        const exit = interpolate(fr, [end, end + 5], [1, 0], cl);
+        const exitS = interpolate(fr, [end, end + 5], [1, 0.9], cl);
+        return (
+          <AbsoluteFill key={ci} style={{ opacity: exit, transform: `scale(${exitS})` }}>
+            {card.words.map((w, i) => {
+              const life = fr - Math.round(w.t * 30);
+              if (life < 0) return null;
+              const pop = interpolate(life, [0, 4, 8], [1.5, 0.93, 1], { ...cl, easing: Easing.out(Easing.back(2.2)) });
+              const blur = interpolate(life, [0, 4], [12, 0], cl);
+              const op = interpolate(life, [0, 2], [0, 1], cl);
+              const big = w.kind === "big" || w.kind === "gold";
+              const style: React.CSSProperties = big ? {
+                fontFamily: "Montserrat", fontWeight: 900, letterSpacing: "-0.01em",
+                color: w.kind === "gold" ? "#E7C987" : IVORY, textShadow: `${extr(ESPRESSO)}, 0 18px 40px rgba(${ESPRESSO},.55)`,
+              } : w.kind === "serif" ? {
+                fontFamily: "Cormorant Garamond", fontWeight: 600, fontStyle: "italic", color: IVORY,
+                textShadow: `0 4px 18px rgba(${ESPRESSO},.8)`,
+              } : {
+                fontFamily: "Be Vietnam Pro", fontWeight: 700, color: "#fff", textShadow: `0 3px 14px rgba(${ESPRESSO},.85)`,
+              };
+              return (
+                <div key={i} style={{ position: "absolute", left: 0, right: 0, top: w.y, textAlign: "center", fontSize: w.size, lineHeight: 1.25,
+                  transform: `translateY(-50%) scale(${pop})`, filter: `blur(${blur}px)`, opacity: op, whiteSpace: "nowrap", ...style }}>
+                  {w.text}
+                </div>
+              );
+            })}
+          </AbsoluteFill>
+        );
+      })}
+      {/* người đã tách nền đè lên chữ → chữ nằm sau đầu/vai */}
+      <Img src={staticFile(`tg/cut/${String(Math.min(fr, 404) + 1).padStart(4, "0")}.webp`)}
+        style={{ position: "absolute", left: 0, top: 150, width: 1080, height: 1000 }} />
+    </AbsoluteFill>
+  );
+};
+
 export const TheGrand: React.FC = () => {
   const sh = (i: number, abs0: number) => <Shot s={SHOTS[i]} abs0={abs0} />;
   const fromOf = (i: number) => B(SHOTS[i].k);
@@ -151,6 +210,7 @@ export const TheGrand: React.FC = () => {
     <AbsoluteFill style={{ background: "#120D09" }}>
       <Sequence durationInFrames={HOOK}>
         <OffthreadVideo src={staticFile("tg/kien_hook.mp4")} volume={1.4} />
+        <HookText />
       </Sequence>
       <Sequence from={HOOK}>
       {SHOTS.map((s, i) => (
