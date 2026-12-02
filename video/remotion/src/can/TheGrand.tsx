@@ -1,7 +1,7 @@
 // The Grand Hàng Bài — clip giới thiệu căn từ ảnh phối cảnh/căn mẫu (skill gioi-thieu-can).
 // Nhạc Destiny (kho baymapAI), cắt theo lưới phách mạnh U = 2 phách = 0,7496 s. Drop của bài rơi đúng CTA (U41).
 import React from "react";
-import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { KineticWords, LensStreak, LightLeak, SmokeInset, StripReveal, WhipBright, ZoomThrough } from "./CanFx";
 import { MusicBed, TRACKS } from "../kien/MusicBed";
 
@@ -9,7 +9,10 @@ const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const U = 0.7496 * 30; // frame / đơn vị phách mạnh
 const B = (k: number) => Math.round(k * U);
 const MUSIC_OFFSET = 24.38; // giây trong bài: phách mạnh → clip bắt đầu trúng phách, drop 55,1 s rơi vào U41
-export const TG_FRAMES = B(48);
+// Mở đầu: nguyên đoạn Kiên nói tại sảnh (tiếng gốc), 13,5 s = 18 đơn vị phách → phần tour bắt đầu đúng phách.
+const HOOK_U = 18;
+const HOOK = B(HOOK_U);
+export const TG_FRAMES = HOOK + B(48);
 
 const IVORY = "#F6F1E7", GOLD = "#C8A877", ESPRESSO = "60,38,22";
 const SIZE: Record<string, [number, number]> = {
@@ -146,6 +149,10 @@ export const TheGrand: React.FC = () => {
   ];
   return (
     <AbsoluteFill style={{ background: "#120D09" }}>
+      <Sequence durationInFrames={HOOK}>
+        <OffthreadVideo src={staticFile("tg/kien_hook.mp4")} volume={1.4} />
+      </Sequence>
+      <Sequence from={HOOK}>
       {SHOTS.map((s, i) => (
         <Sequence key={`s${i}`} from={fromOf(i)} durationInFrames={lenOf(i)}><Shot s={s} abs0={fromOf(i)} /></Sequence>
       ))}
@@ -194,11 +201,14 @@ export const TheGrand: React.FC = () => {
       ))}
       <Sequence from={B(41)}><Cta /></Sequence>
 
+      </Sequence>
       <Img src={staticFile("gcp/logo.png")} style={{ position: "absolute", top: 70, right: 24, width: 400 }} />
+      <Sequence from={HOOK}>
       <div style={{ position: "absolute", left: 72, top: 1405, fontFamily: "Be Vietnam Pro", fontSize: 20, color: "rgba(246,241,231,.7)" }}>
         Hình ảnh phối cảnh và căn hộ mẫu mang tính minh hoạ
       </div>
-      <MusicBed track={TRACKS.destiny} offset={MUSIC_OFFSET} ctaAt={B(41) / 30} voice={[]} />
+      </Sequence>
+      <MusicBed track={TRACKS.destiny} offset={MUSIC_OFFSET - HOOK / 30} ctaAt={(HOOK + B(41)) / 30} voice={[{ from: 0, to: 13.4 }]} />
     </AbsoluteFill>
   );
 };
