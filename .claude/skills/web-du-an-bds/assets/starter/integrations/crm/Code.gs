@@ -26,7 +26,7 @@ const CRM = {
 };
 
 const KH_COLS = ["ID", "Ngày vào", "Họ tên", "SĐT", "Kênh", "Loại nguồn", "Chi tiết nguồn", "Sản phẩm quan tâm", "Ngân sách",
-  "Lời nhắn đầu", "Mức quan tâm", "Trạng thái", "Lần chăm cuối", "Nhắc tiếp", "Số lần chăm", "Ghi chú gần nhất", "Người chăm", "Link hồ sơ", "Mã ngoài"];
+  "Lời nhắn đầu", "Mức quan tâm", "Trạng thái", "Lần chăm cuối", "Nhắc tiếp", "Số lần chăm", "Ghi chú gần nhất", "Link hồ sơ", "Mã ngoài"];
 const LOG_COLS = ["Thời gian", "ID khách", "Họ tên", "Hành động", "Trạng thái", "Mức quan tâm", "Ghi chú", "Người ghi"];
 const IMPORT_COLS = ["Họ tên", "SĐT", "Kênh", "Loại nguồn (QC/Organic/Giới thiệu)", "Chi tiết nguồn", "Sản phẩm quan tâm", "Lời nhắn", "Link hồ sơ", "Đã nhập"];
 
@@ -135,7 +135,7 @@ function upsertLead_(p) {
     "ID": newId_(), "Ngày vào": p.time ? new Date(p.time) : new Date(), "Họ tên": p.name || "(chưa có tên)", "SĐT": phone ? "'" + phone : "",
     "Kênh": src.channel, "Loại nguồn": src.type, "Chi tiết nguồn": src.detail, "Sản phẩm quan tâm": p.need || "", "Ngân sách": p.budget || "",
     "Lời nhắn đầu": [p.message, p.note, p.pay ? "TT: " + p.pay : ""].filter(Boolean).join(" | "), "Mức quan tâm": "", "Trạng thái": "Mới",
-    "Lần chăm cuối": "", "Nhắc tiếp": today_(), "Số lần chăm": 0, "Ghi chú gần nhất": "", "Người chăm": "", "Link hồ sơ": p.profile || "", "Mã ngoài": ext
+    "Lần chăm cuối": "", "Nhắc tiếp": today_(), "Số lần chăm": 0, "Ghi chú gần nhất": "", "Link hồ sơ": p.profile || "", "Mã ngoài": ext
   });
   log_(kh, "Khách mới · " + src.channel + " · " + src.type, src.detail);
   return { id: kh["ID"], created: true, kh: kh };

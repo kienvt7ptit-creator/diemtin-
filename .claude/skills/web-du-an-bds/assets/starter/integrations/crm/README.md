@@ -31,7 +31,7 @@ Mỗi lần ghi chăm, ngày "Nhắc tiếp" được tính lại bằng hôm na
 
 ## Cài đặt (~20 phút)
 1. Tạo **Google Sheet** mới, đặt tên "CRM – <tên bạn>".
-2. **Tiện ích mở rộng → Apps Script**. Tạo đủ 5 file, đúng tên và dán nội dung tương ứng: `Code.gs`, `Scan.gs`, `Remind.gs`, `Api.gs`. File HTML thì bấm **+ → HTML**, đặt tên `App` và dán `App.html`.
+2. **Tiện ích mở rộng → Apps Script**. Tạo đủ 6 file, đúng tên và dán nội dung tương ứng: `Code.gs`, `Scan.gs`, `Remind.gs`, `Api.gs`, `ImportCu.gs`. File HTML thì bấm **+ → HTML**, đặt tên `App` và dán `App.html`.
 3. ⚙️ **Cài đặt dự án**: chọn múi giờ `(GMT+07:00) Bangkok/Hà Nội`.
 4. Chọn hàm `setup` → ▶ Chạy → cấp quyền. Bước này tạo 3 tab `KhachHang`, `NhatKy`, `NhapTay` và các lịch chạy tự động.
 5. **Thuộc tính tập lệnh** (Cài đặt dự án → Script properties), thêm những gì bạn có:
@@ -45,6 +45,10 @@ Mỗi lần ghi chăm, ngày "Nhắc tiếp" được tính lại bằng hôm na
    - Dán vào `site.config.json` → `lead.endpoint` của website, rồi build lại.
    - Chạy hàm `showAppLink` để lấy **link mini app** (URL + `?k=khoá-bí-mật`). Mở link trên điện thoại → Chia sẻ → **Thêm vào màn hình chính** để dùng như app.
 8. Thử: chạy `scanAll` một lần, rồi `dailyReport`, và kiểm tra Telegram.
+9. **Nhập data khách cũ** (sheet lead QC trước đây): mở `ImportCu.gs`, dán link sheet cũ vào `sheetUrl`, chọn `channel`/`type` (vd Facebook · QC), đặt `detail` = tên chiến dịch → chạy `importOldSheet`.
+   - Tự nhận cột theo tên: Tên KH, SĐT, Loại, Nhu cầu, Tình trạng khách, Tình trạng cuối, các cột Note. **Bỏ qua ngày tháng và tên sales.**
+   - Tình trạng cũ → mức: Tiềm năng = A · Khai thác = B · Tìm dự án khác = C · Chăm sóc dài / Chưa liên hệ được = D · Kqtam / Rác = E. Dòng để trống tình trạng thì đoán theo ghi chú. Sửa `levelMap` nếu sheet của anh dùng chữ khác.
+   - Khách A, B hiện ngay trong danh sách hôm nay; C/D/E được hẹn sau 5/10/20 ngày. Số điện thoại trùng thì gộp ghi chú vào một khách. Chạy lại nhiều lần cũng không tạo trùng.
 
 > 🔒 Link mini app có khoá bí mật, giữ như mật khẩu. Ai có link là xem được danh sách khách. Lộ link thì xoá thuộc tính `CRM_KEY`, chạy lại `setup` để có khoá mới.
 
