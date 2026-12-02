@@ -1,0 +1,63 @@
+# Đăng bài tự động hằng ngày lên GitHub Pages.
+# Bài trong content/posts có "date" tới giờ thì tự xuất hiện — chỉ cần viết sẵn và push trước.
+# Cài đặt: Settings -> Pages -> Source: GitHub Actions.
+# (Tuỳ chọn) Settings -> Secrets -> ANTHROPIC_API_KEY  + Variables -> AI_DRAFTS=1 để AI tự viết nháp khi hết bài hẹn giờ.
+name: Daily publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "35 0 * * *"    # 07:35 giờ Việt Nam
+    - cron: "35 10 * * *"   # 17:35 giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: AI viết nháp khi kho bài sắp cạn (tuỳ chọn)
+        if: ${{ vars.AI_DRAFTS == '1' && github.event_name == 'schedule' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm install --no-audit --no-fund
+          AHEAD=$(node -e "const fs=require('fs');const n=Date.now();console.log(fs.readdirSync('content/posts').filter(f=>{const t=fs.readFileSync('content/posts/'+f,'utf8');const d=(t.match(/^date:\s*(.+)$/m)||[])[1];return d&&Date.parse(d.replace(' ','T')+'+07:00')>n&&!/^status:\s*draft/m.test(t)}).length)")
+          echo "Bài hẹn giờ còn lại: $AHEAD"
+          if [ "$AHEAD" -lt 3 ]; then
+            node scripts/new-post.mjs 2 && node scripts/generate-post.mjs 2
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content && git commit -m "AI: thêm 2 bản nháp chờ duyệt" && git push || true
+          fi
+
+      - name: Build + kiểm tra SEO
+        run: node scripts/build.mjs --lint
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Báo chỉ mục (IndexNow – Bing, Copilot, ChatGPT search…)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

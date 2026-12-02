@@ -1,0 +1,17 @@
+{
+  "name": "web-du-an-bds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/build.mjs --lint",
+    "new": "node scripts/new-post.mjs",
+    "ai": "node scripts/generate-post.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "preview": "node scripts/build.mjs && npx --yes serve dist -l 4321"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,164 @@
+{
+  "_huong_dan": "CHỈ CẦN SỬA FILE NÀY. Mọi chữ trong [NGOẶC VUÔNG] là chỗ cần thay. Mục nào không có thì xoá cả khối, web tự ẩn phần đó. Ảnh bỏ vào public/img/.",
+
+  "site": {
+    "url": "https://[ten-mien-cua-ban].com",
+    "lang": "vi",
+    "updated": "[Tháng 12/2026]",
+    "theme": { "accent": "#1E6B70", "accentSoft": "#DCEAE8", "accent2": "#BFE0DD", "ink": "#12212A", "bg": "#F6F3EC" },
+    "ga4": "",
+    "gscVerification": "",
+    "bingVerification": "",
+    "indexNowKey": ""
+  },
+
+  "agent": {
+    "name": "[Tên chuyên viên]",
+    "brand": "[Tên thương hiệu cá nhân]",
+    "initial": "",
+    "phone": "[09xx xxx xxx]",
+    "zalo": "[09xx xxx xxx]",
+    "email": "",
+    "title": "Chuyên viên tư vấn [Tên dự án]",
+    "area": "[Quận/Huyện, Tỉnh/Thành]",
+    "facebook": "",
+    "youtube": "",
+    "tiktok": "",
+    "promises": [
+      "Gửi bảng hàng và quỹ căn theo tầng, hướng view",
+      "Tính dòng tiền cho từng phương án thanh toán",
+      "Đặt lịch xem sa bàn, căn hộ mẫu"
+    ],
+    "why": [
+      ["Quỹ căn theo đúng nhu cầu", "Lọc căn theo ngân sách, tầng, hướng view."],
+      ["Bảng tính dòng tiền rõ ràng", "So sánh thanh toán tiến độ, thanh toán sớm và vay vốn theo con số cụ thể."],
+      ["Đi cùng anh chị mọi thủ tục", "Từ đặt cọc, ký thỏa thuận, ký hợp đồng mua bán đến bàn giao."]
+    ]
+  },
+
+  "lead": {
+    "endpoint": "",
+    "formTitle": "Nhận bảng hàng và mặt bằng chi tiết",
+    "ctaLabel": "Nhận bảng hàng",
+    "budgets": ["Dưới 3 tỷ", "3 đến 5 tỷ", "5 đến 8 tỷ", "Trên 8 tỷ"],
+    "needs": ["Studio", "1PN", "2PN", "3PN", "Shophouse", "Biệt thự"],
+    "consent": "Tôi đồng ý để chuyên viên liên hệ tư vấn qua điện thoại/Zalo. Thông tin chỉ dùng cho mục đích tư vấn dự án."
+  },
+
+  "project": {
+    "name": "[Tên dự án]",
+    "shortName": "[Tên ngắn]",
+    "developer": "[Chủ đầu tư]",
+    "developerUrl": "",
+    "location": "[Vị trí: Phân khu, Khu đô thị]",
+    "city": "[Tỉnh/Thành]",
+    "geo": { "lat": 0, "lng": 0 },
+    "seoTitle": "[Tên dự án] – Bảng giá, mặt bằng, chính sách [năm] | [Thương hiệu]",
+    "seoDescription": "[Tên dự án] tại [vị trí]: [quy mô], mặt bằng Studio đến 3PN, phương án thanh toán, chính sách mới nhất. Đăng ký nhận bảng hàng.",
+    "heroImage": "img/hero.jpg",
+    "heroAlt": "Phối cảnh [Tên dự án]",
+    "eyebrow": "[Phân khu · Khu đô thị]",
+    "headline": ["Sống bên", "<em>[điểm nhấn]</em> [Tên ngắn]"],
+    "intro": "[1–2 câu: dự án nổi bật nhất ở điểm gì]. [Tên chuyên viên] đồng hành cùng anh chị từ lúc chọn căn, tính dòng tiền đến ngày nhận nhà.",
+    "marquee": ["[Tiện ích nổi bật 1]", "[Tiện ích 2]", "[Phân khu A]", "[Phân khu B]", "Studio đến Penthouse"]
+  },
+
+  "overview": {
+    "eyebrow": "Tổng quan dự án",
+    "title": "[Tiêu đề có <em>chữ nghiêng</em> nhấn]",
+    "lead": "[Đoạn giới thiệu 2–3 câu: chủ đầu tư, vị trí, quy mô, mật độ xây dựng].",
+    "image": "img/overview.jpg",
+    "imageAlt": "[Mô tả ảnh]",
+    "stats": [
+      { "k": "Quy mô", "v": 7, "small": "tòa · 27 tầng", "style": "dark", "pad": 2 },
+      { "k": "Tổng diện tích", "v": 72498, "small": "m²", "sep": true },
+      { "k": "Mật độ xây dựng", "text": "15,8", "small": "%", "style": "tint" },
+      { "k": "Tiện ích", "v": 180, "suffix": "+", "small": "nội khu" }
+    ],
+    "types": ["Studio", "1PN", "2PN", "3PN", "Duplex", "Penthouse"]
+  },
+
+  "location": {
+    "eyebrow": "Vị trí",
+    "title": "[Tiêu đề vị trí có <em>nhấn</em>]",
+    "lead": "Những lý do khách hàng chọn [Tên ngắn]:",
+    "reasons": ["[Lý do 1]", "[Lý do 2]", "[Lý do 3]", "[Lý do 4]", "[Lý do 5]"],
+    "images": [
+      { "src": "img/aerial.jpg", "alt": "[Ảnh toàn cảnh]" },
+      { "src": "img/loc-1.jpg", "alt": "[Ảnh 2]" },
+      { "src": "img/loc-2.jpg", "alt": "[Ảnh 3]" }
+    ]
+  },
+
+  "masterplan": {
+    "eyebrow": "Mặt bằng tổng thể",
+    "title": "[Tiêu đề mặt bằng tổng thể]",
+    "lead": "[Mô tả ngắn]",
+    "image": "img/masterplan.jpg",
+    "stats": [
+      { "v": 4, "label": "Công viên nội khu" },
+      { "v": 53218, "sep": true, "suffix": " m²", "label": "Diện tích cảnh quan" }
+    ]
+  },
+
+  "amenities": {
+    "eyebrow": "Hệ tiện ích",
+    "title": "[Tiêu đề tiện ích]",
+    "lead": "[Mô tả ngắn hệ tiện ích]",
+    "groups": [
+      { "name": "Ngoài trời", "items": [
+        { "src": "img/am-1.jpg", "title": "Hồ bơi tràn bờ", "tag": "Ngoài trời", "alt": "[mô tả]" },
+        { "src": "img/am-2.jpg", "title": "Công viên nội khu", "tag": "Ngoài trời", "alt": "[mô tả]" }
+      ]},
+      { "name": "Trong nhà", "items": [
+        { "src": "img/am-3.jpg", "title": "Phòng gym", "tag": "Trong nhà", "alt": "[mô tả]" }
+      ]}
+    ]
+  },
+
+  "units": {
+    "eyebrow": "Mặt bằng căn hộ điển hình",
+    "title": "Chọn căn <em>vừa với</em> nhịp sống của anh chị",
+    "lead": "Chọn tòa và loại căn để xem mặt bằng cùng diện tích tim tường, thông thủy. Bấm vào mặt bằng để phóng to.",
+    "note": "Diện tích theo tài liệu giới thiệu dự án, số liệu chính thức theo hợp đồng mua bán.",
+    "towers": [
+      { "id": "A", "name": "Tòa [A]", "items": [
+        { "id": "studio", "name": "Studio", "tt": "[35]", "th": "[31]", "img": "img/plan-a-studio.jpg", "fit": "[Hợp với ai]" },
+        { "id": "2pn", "name": "2PN", "tt": "[71]", "th": "[65]", "img": "img/plan-a-2pn.jpg", "fit": "[Hợp với ai]" }
+      ]}
+    ]
+  },
+
+  "handover": {
+    "eyebrow": "Tiêu chuẩn bàn giao",
+    "title": "[Tiêu đề bàn giao]",
+    "lead": "[Mô tả ngắn]",
+    "images": [
+      { "src": "img/ho-1.jpg", "alt": "[Phòng khách]" },
+      { "src": "img/ho-2.jpg", "alt": "[Phòng ngủ]" },
+      { "src": "img/ho-3.jpg", "alt": "[Bếp]" }
+    ],
+    "specs": [["Sàn", "[Vật liệu]"], ["Bếp", "[Thiết bị]"], ["Điều hòa", "[Loại]"]]
+  },
+
+  "payment": {
+    "eyebrow": "Phương án thanh toán",
+    "title": "[Số] cách sở hữu, <em>một lộ trình</em> rõ ràng",
+    "lead": "Lộ trình tham khảo theo tài liệu giới thiệu dự án. Chọn phương án để xem từng đợt.",
+    "perk": "",
+    "legal": "Lộ trình trích từ tài liệu giới thiệu dự án, chính sách áp dụng theo từng thời điểm chủ đầu tư ban hành.",
+    "plans": [
+      { "id": "tien-do", "name": "Thanh toán theo tiến độ", "note": "[ghi chú]", "badge": "[Chiết khấu x%]",
+        "steps": [["Đặt cọc", "[50 triệu]", ""], ["Ký hợp đồng", "[30%]", ""], ["Bàn giao", "[70%]", "Dự kiến [quý/năm]"]],
+        "bar": [[30, 1], [70, 0.5]] }
+    ]
+  },
+
+  "faq": [
+    ["[Tên dự án] của chủ đầu tư nào?", "[Trả lời ngắn, có số liệu]"],
+    ["Giá [Tên dự án] khoảng bao nhiêu?", "[Trả lời; nói rõ giá tham khảo, cập nhật theo thời điểm]"],
+    ["Khi nào bàn giao?", "[Trả lời]"]
+  ],
+
+  "disclaimer": "Trang tư vấn cá nhân của chuyên viên [Tên chuyên viên], không phải website chính thức của chủ đầu tư. Hình ảnh là phối cảnh minh họa. Diện tích, giá bán và chính sách áp dụng theo văn bản chính thức của chủ đầu tư tại từng thời điểm và theo hợp đồng mua bán."
+}
