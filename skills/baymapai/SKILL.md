@@ -9,6 +9,7 @@ Xưng **"em – anh"**. Tài liệu chi tiết:
 - `references/mau-map-flying.md` — dòng thời gian video mẫu King Park từng giây, 16 kỹ thuật **MF1–MF16** kèm thông số, màu, chữ, âm thanh, cách lấy nguồn bản đồ. **Đọc trước khi dựng.**
 - `references/mau-palm-river.md` — **mẫu học từ video Palm River**: khoanh lô đất phát sáng, logo dự án đứng trên khu đất, thẻ bài báo đánh dấu vàng (cách chụp bài thật), chữ 3D trên mặt đất, vòng khoanh nét đứt, dip đen, bản đồ tối, so sánh "lên bàn cân" (mã PR1–PR17).
 - `references/quy-tac-kien.md` — quy tắc edit cố định của Kiên (bắt buộc).
+- `references/nhac-nen.md` — **kho 5 bài nhạc nền của Kiên** (The Last Hero, Ascension, Liberation, Destiny, Miracle) kèm BPM, cao trào, clip hợp; **luật trộn nhạc bắt buộc**; component `templates/MusicBed.tsx`; thêm bài mới bằng `scripts/them-nhac.sh`.
 - `templates/` — Remotion:
   - `MapFx.tsx`: `MapCamera` (bay/zoom/nghiêng/xoay theo keyframe), `DrawPath` (ranh tự vẽ, sông neon, chữ dọc path), `ClipReveal` (mặt bằng hiện trong ranh), `MapPin`, `Callout` (đường dóng thẳng/gấp khúc), `Arc` (vòng cung nối), `Magnifier` (kính lúp + zoom xuyên), `DimCenterText`, `Text3D`, `Tower3D`/`TowerY` (tháp 3D, chữ Y), `ParcelGlow` (lô đất phát sáng), `Billboard` (logo đứng trên khu đất), `Ring` (vòng khoanh, nét đứt), `GroundText` (chữ trên mặt đất), `NewsCard` (thẻ bài báo), `DipBlack`.
   - `MapDemo.example.tsx`: composition mẫu 12s dùng đủ các hiệu ứng trên.
@@ -46,7 +47,7 @@ Nhịp: **3–6s một hành động bản đồ**, không để khung đứng y
 5. **Dựng Remotion**: copy `templates/*` vào `src/`, gọi `loadFxFonts()` ở Root, bắt đầu từ `MapDemo.example.tsx`. Lưu ý:
    - `Magnifier` dùng frame tuyệt đối — **không bọc trong `<Sequence>`**; camera lúc dùng kính không xoay/nghiêng.
    - Chữ gradient cần `lineHeight ≥ 1.25` + `paddingTop` để không cắt dấu tiếng Việt.
-6. **Âm thanh**: nhạc nền nhịp đều dưới voice (duck 6–8 dB); **boom** ở mỗi cú zoom và mỗi số liệu lớn; **whoosh/pop nhỏ** ở mỗi ghim, thẻ, nhãn; outro 5s chỉ còn nhạc. Tổng -14 LUFS, true peak ≤ -1 dBTP.
+6. **Âm thanh**: **luôn có nhạc nền** chọn trong kho (`references/nhac-nen.md`) hợp nhịp clip, dùng `<MusicBed>`. Nhạc và bass luôn nhỏ hơn giọng, đầu nhỏ rồi to dần, CTA đẩy lên, cuối gần ngắt nhạc; cắt cảnh và boom khớp phách (`snapToBeat`), cao trào rơi vào CTA (`offsetForClimax`); **boom** ở mỗi cú zoom và mỗi số liệu lớn; **whoosh/pop nhỏ** ở mỗi ghim, thẻ, nhãn; outro 5s chỉ còn nhạc. Tổng -14 LUFS, true peak ≤ -1 dBTP.
 7. **Render**: `npx remotion render <Comp> out/<ten>.mp4` (crf 25), xem contact sheet đầu/giữa/cuối trước khi giao.
 8. **Giao**: SendUserFile (tách ≤ 25MB nếu cần), kèm tiêu đề + thumbnail (vidIQ / Canva).
 
@@ -69,4 +70,5 @@ Nhịp: **3–6s một hành động bản đồ**, không để khung đứng y
 - [ ] Có dòng ghi nguồn ảnh vệ tinh.
 - [ ] Nhãn không ra ngoài vùng an toàn; chữ tiếng Việt đủ dấu.
 - [ ] Kiên xuất hiện ở hook/giá/CTA; end card có thông tin liên hệ của Kiên.
+- [ ] Có nhạc nền trong kho, nhỏ hơn giọng, đầu nhỏ, sau to, cuối gần ngắt; cắt cảnh khớp phách.
 - [ ] Voice -14 LUFS; boom/whoosh khớp chuyển động; outro chỉ nhạc.
