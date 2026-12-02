@@ -49,6 +49,8 @@ Khi người dùng muốn quản lý khách, biết khách từ QC hay organic, 
 4. Muốn đổi chu kỳ nhắc → sửa `CRM.LEVELS` trong `Code.gs`. Thêm từ khoá nhận diện khách có nhu cầu → `CRM.INTENT_WORDS`.
 5. Khi người dùng dán báo cáo CRM/Telegram: phân tích nguồn nào ra khách A/B, đề xuất dồn nội dung/ngân sách, gợi ý kịch bản gọi cho từng mức.
 
+Muốn xem ngay / dùng một mình không cần cài: `assets/starter/integrations/crm-offline/crm.html`, 1 file HTML có tổng quan A–E, nhắc chăm, dán bảng từ Sheet để nhập khách. Khi tạo bản có sẵn data khách cho người dùng, chèn JSON vào `/*DATA*/[]/*END*/` và gửi file trực tiếp. Không commit, không publish data khách.
+
 ## Quy trình C — Rà soát SEO hằng tuần (thứ Hai)
 
 Người dùng dán số liệu Search Console (Hiệu suất → Truy vấn/Trang, 28 ngày) hoặc ảnh chụp:
