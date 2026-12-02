@@ -140,12 +140,12 @@ const Cta: React.FC = () => {
 
 
 /* ───────── Chữ hook theo lời Kiên (mốc từng từ từ Whisper), chữ nằm SAU người ───────── */
-type HW = { t: number; text: string; y: number; size: number; kind: "big" | "small" | "gold" | "serif" };
+type HW = { t: number; text: string; y: number; size: number; kind: "big" | "small" | "gold" | "serif"; x?: number };
 const HOOK_CARDS: { end: number; words: HW[] }[] = [
   { end: 2.0, words: [{ t: 0.84, text: "Tôi", y: 610, size: 72, kind: "small" }, { t: 1.36, text: "KHÔNG CHẮC", y: 790, size: 130, kind: "big" }] },
   { end: 3.22, words: [{ t: 2.0, text: "nếu mình có", y: 610, size: 72, kind: "small" }, { t: 2.64, text: "100 TỶ", y: 790, size: 200, kind: "gold" }] },
-  { end: 5.0, words: [{ t: 3.22, text: "mình sẽ mua", y: 610, size: 72, kind: "small" }, { t: 4.2, text: "CĂN HỘ", y: 795, size: 170, kind: "big" }, { t: 4.48, text: "tại đây", y: 500, size: 96, kind: "serif" }] },
-  { end: 6.6, words: [{ t: 5.0, text: "nhưng", y: 610, size: 72, kind: "small" }, { t: 5.52, text: "TÔI CHẮC CHẮN", y: 790, size: 108, kind: "big" }, { t: 6.08, text: "một điều", y: 500, size: 96, kind: "serif" }] },
+  { end: 5.0, words: [{ t: 3.22, text: "mình sẽ mua", y: 610, size: 72, kind: "small" }, { t: 4.2, text: "CĂN HỘ", y: 795, size: 170, kind: "big" }, { t: 4.48, text: "tại đây", y: 930, size: 84, kind: "serif", x: 860 }] },
+  { end: 6.6, words: [{ t: 5.0, text: "nhưng", y: 610, size: 72, kind: "small" }, { t: 5.52, text: "TÔI CHẮC CHẮN", y: 790, size: 108, kind: "big" }, { t: 6.08, text: "một điều", y: 930, size: 84, kind: "serif", x: 860 }] },
   { end: 7.74, words: [{ t: 6.6, text: "tôi muốn", y: 610, size: 72, kind: "small" }, { t: 7.28, text: "TRẢI NGHIỆM", y: 790, size: 124, kind: "big" }] },
   { end: 10.86, words: [{ t: 7.74, text: "một lần", y: 610, size: 72, kind: "small" }, { t: 8.3, text: "SỐNG Ở ĐÂY", y: 795, size: 132, kind: "gold" }] },
   { end: 99, words: [{ t: 10.86, text: "Còn bạn", y: 630, size: 140, kind: "serif" }, { t: 11.58, text: "thì sao?", y: 800, size: 180, kind: "gold" }] },
@@ -181,7 +181,7 @@ const HookText: React.FC = () => {
                 fontFamily: "Be Vietnam Pro", fontWeight: 700, color: "#fff", textShadow: `0 3px 14px rgba(${ESPRESSO},.85)`,
               };
               return (
-                <div key={i} style={{ position: "absolute", left: 0, right: 0, top: w.y, textAlign: "center", fontSize: w.size, lineHeight: 1.25,
+                <div key={i} style={{ position: "absolute", left: (w.x ?? 540) - 540, width: 1080, top: w.y, textAlign: "center", fontSize: w.size, lineHeight: 1.25,
                   transform: `translateY(-50%) scale(${pop})`, filter: `blur(${blur}px)`, opacity: op, whiteSpace: "nowrap", ...style }}>
                   {w.text}
                 </div>
