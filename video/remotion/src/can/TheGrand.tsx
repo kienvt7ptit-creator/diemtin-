@@ -10,8 +10,14 @@ const U = 0.7496 * 30; // frame / đơn vị phách mạnh
 const B = (k: number) => Math.round(k * U);
 const MUSIC_OFFSET = 24.38; // giây trong bài: phách mạnh → clip bắt đầu trúng phách, drop 55,1 s rơi vào U41
 // Mở đầu: nguyên đoạn Kiên nói tại sảnh (tiếng gốc), 13,5 s = 18 đơn vị phách → phần tour bắt đầu đúng phách.
-const HOOK_U = 18;
+// Cắt im lặng: đoạn A = 0,7–9,25 s (nguồn), đoạn B = 10,6 s → hết hook. Tổng 14 đơn vị phách = 10,49 s.
+const HOOK_U = 14;
 const HOOK = B(HOOK_U);
+const A_SRC = 21, A_LEN = 257, B_SRC = 318; // frame nguồn (30 fps)
+/** giây trong clip gốc → giây trong hook đã cắt */
+const mapT = (t: number) => (t < 9.25 ? t - A_SRC / 30 : t - B_SRC / 30 + A_LEN / 30);
+/** frame hook → frame nguồn (để lấy đúng ảnh tách nền) */
+const srcFrame = (f: number) => (f < A_LEN ? f + A_SRC : f - A_LEN + B_SRC);
 export const TG_FRAMES = HOOK + B(48);
 
 const IVORY = "#F6F1E7", GOLD = "#C8A877", ESPRESSO = "60,38,22";
@@ -157,15 +163,15 @@ const HookText: React.FC = () => {
   return (
     <AbsoluteFill>
       {HOOK_CARDS.map((card, ci) => {
-        const start = Math.round(card.words[0].t * 30);
-        const end = Math.min(Math.round(card.end * 30), HOOK);
+        const start = Math.round(mapT(card.words[0].t) * 30);
+        const end = Math.min(Math.round(mapT(card.end) * 30), HOOK);
         if (fr < start || fr > end + 5) return null;
         const exit = interpolate(fr, [end, end + 5], [1, 0], cl);
         const exitS = interpolate(fr, [end, end + 5], [1, 0.9], cl);
         return (
           <AbsoluteFill key={ci} style={{ opacity: exit, transform: `scale(${exitS})` }}>
             {card.words.map((w, i) => {
-              const life = fr - Math.round(w.t * 30);
+              const life = fr - Math.round(mapT(w.t) * 30);
               if (life < 0) return null;
               const pop = interpolate(life, [0, 4, 8], [1.5, 0.93, 1], { ...cl, easing: Easing.out(Easing.back(2.2)) });
               const blur = interpolate(life, [0, 4], [12, 0], cl);
@@ -191,7 +197,7 @@ const HookText: React.FC = () => {
         );
       })}
       {/* người đã tách nền đè lên chữ → chữ nằm sau đầu/vai */}
-      <Img src={staticFile(`tg/cut/${String(Math.min(fr, 404) + 1).padStart(4, "0")}.webp`)}
+      <Img src={staticFile(`tg/cut/${String(Math.min(srcFrame(fr), 404) + 1).padStart(4, "0")}.webp`)}
         style={{ position: "absolute", left: 0, top: 150, width: 1080, height: 1000 }} />
     </AbsoluteFill>
   );
@@ -209,7 +215,12 @@ export const TheGrand: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#120D09" }}>
       <Sequence durationInFrames={HOOK}>
-        <OffthreadVideo src={staticFile("tg/kien_hook.mp4")} volume={1.4} />
+        <Sequence durationInFrames={A_LEN}>
+          <OffthreadVideo src={staticFile("tg/kien_hook.mp4")} startFrom={A_SRC} volume={1.4} />
+        </Sequence>
+        <Sequence from={A_LEN}>
+          <OffthreadVideo src={staticFile("tg/kien_hook.mp4")} startFrom={B_SRC} volume={1.4} />
+        </Sequence>
         <HookText />
       </Sequence>
       <Sequence from={HOOK}>
@@ -268,7 +279,7 @@ export const TheGrand: React.FC = () => {
         Hình ảnh phối cảnh và căn hộ mẫu mang tính minh hoạ
       </div>
       </Sequence>
-      <MusicBed track={TRACKS.destiny} offset={MUSIC_OFFSET - HOOK / 30} ctaAt={(HOOK + B(41)) / 30} voice={[{ from: 0, to: 13.4 }]} />
+      <MusicBed track={TRACKS.destiny} offset={MUSIC_OFFSET - HOOK / 30} ctaAt={(HOOK + B(41)) / 30} voice={[{ from: 0, to: HOOK / 30 - 0.3 }]} />
     </AbsoluteFill>
   );
 };
