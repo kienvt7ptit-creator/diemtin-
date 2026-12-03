@@ -14,6 +14,7 @@ Xưng **"em – anh"**. Stack: **Remotion 4** (1080×1920, 30 fps) + ffmpeg + Py
 | Phân tích vị trí, kết nối, hạ tầng, quy hoạch trên bản đồ | `references/bay-map/huong-dan-baymapai.md`, `mau-map-flying.md`, `mau-palm-river.md` | `core/MapFx.tsx`, `examples/ProjectFly.khuon-bay-map.tsx` (khuôn 7 cảnh theo config), `examples/SG3.bay-map-voice.tsx` |
 | Tour căn, căn mẫu, clip theo nhạc, chữ chạy theo lời | `references/gioi-thieu-can/huong-dan-gioi-thieu-can.md`, `mau-blanca.md`, `shot-list.md` | `core/CanFx.tsx`, `examples/TheGrand.gioi-thieu-can.tsx` |
 | Trailer epic kiểu Marvel, talking head xen phối cảnh | `references/marvel/huong-dan-marvel.md`, `ngu-phap-marvel.md`, `mau-xen-ke-talking-head-bds.md` | `core/MarvelTitle.tsx`, `Letterbox.tsx`, `BrandFlip.tsx`, `TextFx.tsx` |
+| Chuyên gia nói thẳng camera (chính sách, tin tức), hiệu ứng Glass-blur, sửa câu nói nhầm | `references/chung/chuyen-gia-noi-glass.md` | `examples/NinhGiap.chuyen-gia-noi-glass.tsx` |
 | Bất kỳ video nào | `references/chung/quy-tac-kien.md` (**bắt buộc**), `nhac-nen.md`, `quy-trinh.md`, `ban-do-skill-plugin.md` | `core/MusicBed.tsx`, `fonts.ts` |
 
 ## 1. Luật cứng (mọi video)
