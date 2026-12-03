@@ -7,16 +7,27 @@ import { MusicBed, TRACKS, offsetForClimax } from "../kien/MusicBed";
 
 const FPS = 30;
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const SEGS: [number, number][] = [[0.78, 32.52], [33.4, 39.06], [39.36, 50.88], [51.18, 83.46], [85.3, 105.41]];
+const RATE = 1.15; // tăng tốc toàn clip
+// Các mảnh ghép theo thứ tự (giây trong file gốc). main=false: mảnh mượn âm tiết để sửa câu nói nhầm
+// ("tháng 10 là 2025–2026" → "tháng 12 năm 2026"): mượn "hai" (39.88) và "năm" (30.96); hình lúc đó bị phủ ảnh thông báo.
+// v = điểm bắt đầu hình cho mảnh đó (hình chạy liền, không cần khớp miệng vì đã phủ B-roll).
+const P: { a: number; b: number; main: boolean; v: number }[] = [
+  { a: 0.78, b: 7.70, main: true, v: 0.78 }, { a: 39.88, b: 40.22, main: false, v: 7.70 }, { a: 30.96, b: 31.11, main: false, v: 8.04 },
+  { a: 8.27, b: 32.52, main: true, v: 8.27 }, { a: 33.4, b: 39.06, main: true, v: 33.4 }, { a: 39.36, b: 50.88, main: true, v: 39.36 },
+  { a: 51.18, b: 83.46, main: true, v: 51.18 }, { a: 85.3, b: 105.41, main: true, v: 85.3 },
+];
 const O = (t: number) => {
   let acc = 0;
-  for (const [a, b] of SEGS) {
-    if (t < a) return Math.round(acc * FPS);
-    if (t <= b) return Math.round((acc + t - a) * FPS);
-    acc += b - a;
+  for (const x of P) {
+    if (x.main) {
+      if (t < x.a) return Math.round((acc / RATE) * FPS);
+      if (t <= x.b) return Math.round(((acc + t - x.a) / RATE) * FPS);
+    }
+    acc += x.b - x.a;
   }
-  return Math.round(acc * FPS);
+  return Math.round((acc / RATE) * FPS);
 };
+const startOf = (i: number) => Math.round((P.slice(0, i).reduce((s, x) => s + x.b - x.a, 0) / RATE) * FPS);
 export const NG_FRAMES = O(999);
 
 const GOLD = "#EBD29C";
@@ -43,8 +54,8 @@ const ST: Record<string, React.CSSProperties> = {
 const Line: React.FC<{ l: L; base: number }> = ({ l, base }) => {
   const fr = useCurrentFrame() - (O(l.t) - base);
   if (fr < 0) return null;
-  const p = interpolate(fr, [0, 9], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
-  const s = interpolate(fr, [0, 5, 9], [1.25, 0.97, 1], cl);
+  const p = interpolate(fr, [0, 8], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
+  const s = interpolate(fr, [0, 5, 8], [1.1, 0.99, 1], cl);
   return (
     <div style={{ ...ST[l.k ?? "big"], fontSize: l.size ?? ST[l.k ?? "big"].fontSize, lineHeight: 1.25, opacity: p,
       transform: `translateY(${(1 - p) * 26}px) scale(${s})`, filter: `blur(${(1 - p) * 10}px)`,
@@ -59,7 +70,7 @@ const GlassCard: React.FC<{ at: number; base: number; style?: React.CSSPropertie
   const shine = interpolate(fr, [6, 30], [-60, 160], cl);
   return (
     <div style={{ position: "absolute", ...glass, padding: "34px 44px", opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.94 + p * 0.06})`,
-      display: "flex", flexDirection: "column", alignItems: "center", gap: 6, overflow: "hidden", ...style }}>
+      display: "flex", flexDirection: "column", alignItems: "center", gap: 10, overflow: "hidden", ...style }}>
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none",
         background: `linear-gradient(105deg, transparent ${shine - 25}%, rgba(255,255,255,.28) ${shine}%, transparent ${shine + 25}%)` }} />
       {children}
@@ -78,15 +89,15 @@ const Chip: React.FC<{ at: number; base: number; text: string; top: number; gold
 };
 
 /* ── B-roll kính: nền nhoè + ảnh nét trong khung kính ── */
-const GlassBroll: React.FC<{ src: string; len: number; imgTop?: number; ratio: number; fx?: number }> = ({ src, len, imgTop = 330, ratio, fx = 0.5 }) => {
+const GlassBroll: React.FC<{ src: string; len: number; imgTop?: number; ratio: number; fx?: number; maxH?: number }> = ({ src, len, imgTop = 330, ratio, fx = 0.5, maxH = 760 }) => {
   const fr = useCurrentFrame();
   const inP = interpolate(fr, [0, 14], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
   const kb = interpolate(fr, [0, len], [1.0, 1.07], cl);
-  const w = 960, h = Math.min(760, w / ratio);
+  const w = 960, h = Math.min(maxH, w / ratio);
   return (
     <AbsoluteFill style={{ background: `rgb(${GREEN})` }}>
-      <AbsoluteFill style={{ filter: `blur(${36 - inP * 8}px) brightness(.62) saturate(1.2)`, transform: "scale(1.25)" }}>
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <AbsoluteFill style={{ opacity: 0.5 + inP * 0.5 }}>
+        <Img src={staticFile("ng/bg_" + src.split("/").pop())} style={{ width: "100%", height: "100%" }} />
       </AbsoluteFill>
       <div style={{ position: "absolute", left: (1080 - w) / 2 - 14, top: imgTop - 14, width: w + 28, height: h + 28, ...glass, borderRadius: 44, opacity: inP }} />
       <div style={{ position: "absolute", left: (1080 - w) / 2, top: imgTop, width: w, height: h, borderRadius: 32, overflow: "hidden", opacity: inP,
@@ -115,21 +126,21 @@ const GlassWipe: React.FC = () => {
 };
 
 /* ── cảnh ── */
-type Scene = { from: number; to: number; broll?: { src: string; ratio: number; fx?: number; top?: number }; body: (base: number) => React.ReactNode };
+type Scene = { from: number; to: number; broll?: { src: string; ratio: number; fx?: number; top?: number; maxH?: number }; body: (base: number) => React.ReactNode };
 const col = (top: number, gap = 4): React.CSSProperties => ({ position: "absolute", top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap });
 const AC: React.CSSProperties = { left: 50, right: 50, top: 1040 }; // thẻ kính trên A-roll: vùng ngực, không che mặt
 
 const SCENES: Scene[] = [
-  { from: 0.78, to: 10.05, body: (b) => (<>
-    <div style={col(250)}><Line base={b} l={{ t: 1.0, text: "CẬP NHẬT · MASTERISE HOMES", k: "kick" }} /></div>
+  { from: 0.78, to: 4.9, body: (b) => (
     <GlassCard at={2.5} base={b} style={AC}>
       <Line base={b} l={{ t: 2.6, text: "THÔNG BÁO", k: "kick" }} />
       <Line base={b} l={{ t: 3.1, text: "ĐIỀU CHỈNH", k: "big", size: 92 }} />
-      <Line base={b} l={{ t: 3.5, text: "CHÍNH SÁCH BÁN HÀNG", k: "gold", size: 66 }} />
-      <Line base={b} l={{ t: 5.0, text: "các dự án miền Bắc", k: "serif" }} />
+      <Line base={b} l={{ t: 3.6, text: "CHÍNH SÁCH BÁN HÀNG", k: "gold", size: 66 }} />
     </GlassCard>
-    <Chip at={6.3} base={b} text="ÁP DỤNG TỪ 01/10" top={1440 - 110} gold />
-  </>) },
+  ) },
+  { from: 4.9, to: 10.05, broll: { src: "ng/tb.jpg", ratio: 1199 / 1312, top: 220, maxH: 1060 }, body: (b) => (
+    <Chip at={6.3} base={b} text="ÁP DỤNG TỪ 01/12/2026" top={1300} gold />
+  ) },
   { from: 10.05, to: 18.66, broll: { src: "m4/sg_hd_12.jpg", ratio: 1, top: 300 }, body: (b) => (<>
     <Chip at={10.1} base={b} text="THỨ NHẤT" top={210} />
     <div style={col(1090, 0)}>
@@ -183,13 +194,12 @@ const SCENES: Scene[] = [
       <Line base={b} l={{ t: 50.0, text: "tiếp tục được gia hạn", k: "serif" }} />
     </GlassCard>
   ) },
-  { from: 51.0, to: 58.4, broll: { src: "ng/pol_vay.jpg", ratio: 1184 / 330, top: 420 }, body: (b) => (<>
-    <div style={col(250)}><Line base={b} l={{ t: 51.3, text: "NỘI DUNG ĐIỀU CHỈNH", k: "kick" }} /></div>
-    <GlassCard at={52.5} base={b} style={{ left: 60, right: 60, top: 820 }}>
+  { from: 51.0, to: 58.4, broll: { src: "ng/tb_laisuat.jpg", ratio: 532 / 530, top: 250, maxH: 690 }, body: (b) => (<>
+    <GlassCard at={52.5} base={b} style={{ left: 60, right: 60, top: 990 }}>
       <Line base={b} l={{ t: 52.7, text: "GIA HẠN ÁP DỤNG", k: "big", size: 70 }} />
       <Line base={b} l={{ t: 54.7, text: "cho các khoản giải ngân", k: "serif" }} />
       <Line base={b} l={{ t: 55.8, text: "KHÔNG MUỘN HƠN", k: "kick" }} />
-      <Line base={b} l={{ t: 56.8, text: "31/3", k: "num", size: 190 }} />
+      <Line base={b} l={{ t: 56.8, text: "31/03/2027", k: "gold", size: 104 }} />
     </GlassCard>
   </>) },
   { from: 58.4, to: 70.7, body: (b) => (<>
@@ -198,7 +208,7 @@ const SCENES: Scene[] = [
       <Line base={b} l={{ t: 60.8, text: "MASTERISE HOMES", k: "gold", size: 72 }} />
       <Line base={b} l={{ t: 62.6, text: "+ dùng chính sách vay", k: "serif" }} />
     </GlassCard>
-    <Chip at={68.7} base={b} text="ÁP DỤNG ĐẾN 31/3" top={1440 - 110} gold />
+    <Chip at={68.7} base={b} text="ÁP DỤNG ĐẾN 31/03/2027" top={1440 - 110} gold />
   </>) },
   { from: 70.7, to: 77.0, broll: { src: "m4/sg_hd_13.jpg", ratio: 1.4, top: 260 }, body: (b) => (
     <GlassCard at={71.3} base={b} style={{ left: 60, right: 60, top: 980 }}>
@@ -240,19 +250,19 @@ export const NinhGiap: React.FC = () => {
   const T = TRACKS.liberation;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {SEGS.map(([a, b], i) => (
-        <Sequence key={i} from={O(a)} durationInFrames={Math.round((b - a) * FPS)}>
-          <OffthreadVideo src={staticFile("ng/src.mp4")} startFrom={Math.round(a * FPS)} muted
+      {P.map((x, i) => (
+        <Sequence key={i} from={startOf(i)} durationInFrames={startOf(i + 1) - startOf(i)}>
+          <OffthreadVideo src={staticFile("ng/src.mp4")} startFrom={Math.round(x.v * FPS)} playbackRate={RATE} muted
             style={{ width: 1080, height: 1920, objectFit: "cover", filter: "contrast(1.03) saturate(1.05)" }} />
-          <Audio src={staticFile("ng/voice.wav")} startFrom={Math.round(a * FPS)} volume={1.3} />
         </Sequence>
       ))}
+      <Audio src={staticFile("ng/voice_edit.wav")} volume={1.3} />
       {SCENES.map((s, i) => {
         const base = O(s.from);
         const len = O(s.to) - base;
         return (
           <Sequence key={i} from={base} durationInFrames={len}>
-            {s.broll && <GlassBroll src={s.broll.src} len={len} ratio={s.broll.ratio} fx={s.broll.fx} imgTop={s.broll.top} />}
+            {s.broll && <GlassBroll src={s.broll.src} len={len} ratio={s.broll.ratio} fx={s.broll.fx} imgTop={s.broll.top} maxH={s.broll.maxH} />}
             {s.body(base)}
           </Sequence>
         );
