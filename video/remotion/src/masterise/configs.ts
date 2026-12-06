@@ -202,5 +202,6 @@ export const GC_KN: ProjectConfig = {
   dur: [7.1, 7.72, 11.32, 7.58, 9.63, 11.18, 5.13],
   brand: { name: "Kiều Nga", phone: "0984 071 812" },
   parcelStyle: { fill: "#EAD9BE", fillOpacity: 0.28 },
+  portrait: "m4/kieunga_cut.png",
   towerStyle: { facade: "#4a403c", line: "rgba(232,214,190,.62)", pilaster: "rgba(176,146,118,.9)", roof: "#8f7563", glow: "#F1DCC0" },
 };

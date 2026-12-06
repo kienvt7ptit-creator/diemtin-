@@ -25,6 +25,7 @@ export type ProjectConfig = {
   voiceKey?: string; // tiền tố file voice m4/<voiceKey>_s1..7.wav (mặc định = key)
   brand?: { name: string; phone: string }; // chữ mờ chạy + CTA (mặc định số cũ)
   parcelStyle?: { fill?: string; stroke?: string; fillOpacity?: number }; // màu nền lô đất
+  portrait?: string; // ảnh chân dung đã tách nền (PNG) – đặt góc phải dưới, kèm bảng tên brand
   towerStyle?: { facade?: string; line?: string; roof?: string; glow?: string; pilaster?: string }; // màu khối 3D theo phối cảnh
   music?: keyof typeof TRACKS; // nhạc nền trong kho (references/nhac-nen.md); bỏ trống = pad cũ
   // --- tuỳ chọn ---
@@ -332,6 +333,25 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
   };
   const SCENES = [S1, S2, S3, S4, S5, S6, S7];
 
+  // Ảnh thương hiệu cá nhân góc phải dưới: trượt lên ở giây 0,6, viền sáng nhẹ, bảng tên kính mờ.
+  const Portrait: React.FC<{ src: string; name: string; phone: string }> = ({ src, name, phone }) => {
+    const fr = useCurrentFrame();
+    const p = interpolate(fr, [18, 36], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
+    return (
+      <div style={{ position: "absolute", right: 14, bottom: 66, width: 300, opacity: p, transform: `translateY(${(1 - p) * 60}px)` }}>
+        <Img src={staticFile(src)} style={{ width: 300, display: "block", filter: "drop-shadow(0 10px 24px rgba(0,0,0,.55)) drop-shadow(0 0 2px rgba(255,255,255,.5))",
+          WebkitMaskImage: "linear-gradient(#000 82%, transparent)", maskImage: "linear-gradient(#000 82%, transparent)" }} />
+        <div style={{ position: "absolute", left: 6, right: 6, bottom: -4, padding: "10px 8px 8px", borderRadius: 16, textAlign: "center",
+          background: "linear-gradient(135deg, rgba(30,24,20,.72), rgba(60,46,36,.6))", border: "1px solid rgba(232,201,150,.6)",
+          backdropFilter: "blur(10px)", boxShadow: "0 8px 20px rgba(0,0,0,.4)" }}>
+          <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 30, color: "#F3DDB0", letterSpacing: "0.06em", lineHeight: 1.25 }}>{name.toUpperCase()}</div>
+          <div style={{ fontFamily: "Be Vietnam Pro", fontWeight: 500, fontSize: 18, color: "rgba(255,255,255,.85)", letterSpacing: "0.14em", lineHeight: 1.3 }}>MASTERISE HOMES</div>
+          <div style={{ fontFamily: "Montserrat", fontWeight: 700, fontSize: 26, color: "#fff", lineHeight: 1.3 }}>{phone}</div>
+        </div>
+      </div>
+    );
+  };
+
   const Marquee: React.FC = () => {
     const fr = useCurrentFrame();
     const txt = c.brand ? `${c.brand.name} · Masterise Homes · ${c.brand.phone}` : "0969 950 111";
@@ -357,7 +377,8 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
         <Sequence key={`dip${i}`} from={from(i) - 3} durationInFrames={6}><DipBlack len={6} /></Sequence>
       ))}
       <Marquee />
-      <div style={{ position: "absolute", right: 22, bottom: 18, maxWidth: 760, textAlign: "right", fontFamily: "Be Vietnam Pro",
+      {c.portrait && c.brand && <Portrait src={c.portrait} name={c.brand.name} phone={c.brand.phone} />}
+      <div style={{ position: "absolute", ...(c.portrait ? { left: 22, textAlign: "left" as const } : { right: 22, textAlign: "right" as const }), bottom: 18, maxWidth: 700, fontFamily: "Be Vietnam Pro",
         fontSize: 18, lineHeight: 1.35, color: "#fff", textShadow: "0 1px 3px rgba(0,0,0,.85)" }}>
         Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics<br />Phối cảnh (minh hoạ): Masterise Homes · Nguồn tin: Báo VnExpress
       </div>
