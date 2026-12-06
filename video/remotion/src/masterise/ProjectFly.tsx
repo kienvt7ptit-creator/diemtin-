@@ -22,6 +22,10 @@ export type ProjectConfig = {
   photos: { src: string; kicker: string; label: string }[]; // ảnh dự án (cảnh quan, tiện ích)
   newsRatio: number; // tỉ lệ ảnh {key}_news.jpg
   dur: number[]; // thời lượng 7 đoạn voice (giây, sau khi tăng tốc)
+  voiceKey?: string; // tiền tố file voice m4/<voiceKey>_s1..7.wav (mặc định = key)
+  brand?: { name: string; phone: string }; // chữ mờ chạy + CTA (mặc định số cũ)
+  parcelStyle?: { fill?: string; stroke?: string; fillOpacity?: number }; // màu nền lô đất
+  towerStyle?: { facade?: string; line?: string; roof?: string; glow?: string; pilaster?: string }; // màu khối 3D theo phối cảnh
   music?: keyof typeof TRACKS; // nhạc nền trong kho (references/nhac-nen.md); bỏ trống = pad cũ
   // --- tuỳ chọn ---
   footprints?: { pts: [number, number][]; h: number }[]; // khối nhà theo đúng hình chiếu (toạ độ z17) – thay cho towers
@@ -165,9 +169,9 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
   const Site: React.FC<{ glowAt?: number; towersAt?: number; logoAt?: number; logoLift?: number; logoScale?: number }> = ({
     glowAt = 0, towersAt = 0, logoAt, logoLift = 170, logoScale = 0.5 }) => (
     <>
-      <ParcelGlow id={c.key} d={c.parcel} mapW={Z17.w} mapH={Z17.h} start={glowAt} dur={glowAt === 0 ? 1 : 22} />
+      <ParcelGlow id={c.key} d={c.parcel} mapW={Z17.w} mapH={Z17.h} start={glowAt} dur={glowAt === 0 ? 1 : 22} {...c.parcelStyle} />
       {c.footprints
-        ? c.footprints.map((t, i) => <Prism3D key={i} pts={t.pts} h={t.h} start={towersAt + i * 3} dur={towersAt === 0 ? 1 : 22} />)
+        ? c.footprints.map((t, i) => <Prism3D key={i} pts={t.pts} h={t.h} start={towersAt + i * 3} dur={towersAt === 0 ? 1 : 22} {...c.towerStyle} />)
         : c.towers.map((t, i) => (
           <Tower3D key={i} x={S[0] + t.dx} y={S[1] + t.dy} w={t.w} d={t.d} h={t.h} start={towersAt + i * 3} dur={towersAt === 0 ? 1 : 22} />
         ))}
@@ -316,9 +320,9 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
           <Dim to={0.45} at={f(1.2)} />
           <Sequence from={f(1.4)} layout="none">
             <div style={{ position: "absolute", top: 1100, left: 60, right: 60, textAlign: "center" }}>
-              <TypeOn text="Nhận thông tin chi tiết – gọi ngay" dur={600} style={{ fontSize: 40 }} />
+              <TypeOn text={c.brand ? `Nhận thông tin chi tiết – gọi ngay ${c.brand.name}` : "Nhận thông tin chi tiết – gọi ngay"} dur={600} style={{ fontSize: 40 }} />
               <div><BlurIn start={10} dur={600}><span style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 104, color: "#F6DE6E",
-                textShadow: "0 6px 22px rgba(0,0,0,.6)", lineHeight: 1.3 }}>0969 950 111</span></BlurIn></div>
+                textShadow: "0 6px 22px rgba(0,0,0,.6)", lineHeight: 1.3 }}>{c.brand?.phone ?? "0969 950 111"}</span></BlurIn></div>
             </div>
           </Sequence>
         </>}>
@@ -330,9 +334,11 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
 
   const Marquee: React.FC = () => {
     const fr = useCurrentFrame();
-    const x = ((fr * 6) % 1600) - 520;
+    const txt = c.brand ? `${c.brand.name} · Masterise Homes · ${c.brand.phone}` : "0969 950 111";
+    const span = c.brand ? 2900 : 1600;
+    const x = ((fr * 6) % span) - (c.brand ? 1800 : 520);
     return <div style={{ position: "absolute", top: 935, left: x, whiteSpace: "nowrap", fontFamily: "Montserrat", fontWeight: 700, fontSize: 52,
-      color: "rgba(255,255,255,0.22)", letterSpacing: "0.04em", pointerEvents: "none" }}>0969 950 111</div>;
+      color: "rgba(255,255,255,0.22)", letterSpacing: "0.04em", pointerEvents: "none" }}>{txt}</div>;
   };
   const totalF = f(total);
   const padVol = (fr: number) => interpolate(fr, [0, 15, totalF - f(OUTRO), totalF - f(OUTRO) + 12, totalF - 25, totalF], [0, 0.2, 0.2, 0.42, 0.42, 0], cl);
@@ -356,7 +362,7 @@ export const ProjectFly: React.FC<{ c: ProjectConfig }> = ({ c }) => {
         Ảnh vệ tinh: Esri, Maxar, Earthstar Geographics<br />Phối cảnh (minh hoạ): Masterise Homes · Nguồn tin: Báo VnExpress
       </div>
       {c.dur.map((_, i) => (
-        <Sequence key={`vo${i}`} from={f(starts[i])}><Audio src={staticFile(`m4/${c.key}_s${i + 1}.wav`)} /></Sequence>
+        <Sequence key={`vo${i}`} from={f(starts[i])}><Audio src={staticFile(`m4/${c.voiceKey ?? c.key}_s${i + 1}.wav`)} /></Sequence>
       ))}
       {SFX.map((s, i) => (
         <Sequence key={`sfx${i}`} from={f(s.at)}><Audio src={staticFile(s.src)} volume={s.vol} /></Sequence>

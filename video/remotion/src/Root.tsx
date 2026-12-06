@@ -8,7 +8,7 @@ import { Letterbox } from "./kien/Letterbox";
 import { MapDemo } from "./MapDemo";
 import { GamudaCP, GAMUDA_FRAMES } from "./GamudaCP";
 import { ProjectFly, projectFrames } from "./masterise/ProjectFly";
-import { GC, OP, EP, SG } from "./masterise/configs";
+import { GC, OP, EP, SG, GC_KN } from "./masterise/configs";
 import { SG3, SG3_FRAMES } from "./masterise/SG3";
 import { TheGrand, TG_FRAMES } from "./can/TheGrand";
 import { NinhGiap, NG_FRAMES } from "./ng/NinhGiap";
@@ -59,7 +59,7 @@ export const Root: React.FC = () => (
     <Composition id="TheGrandHangBai" component={TheGrand} durationInFrames={TG_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GamudaCP" component={GamudaCP} durationInFrames={GAMUDA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HanoiSeasonsGardenV3" component={SG3} durationInFrames={SG3_FRAMES} fps={30} width={1080} height={1920} />
-    {[["MasteriGrandCoast", GC], ["LumiereOrientPearl", OP], ["LumiereEssencePeak", EP], ["HanoiSeasonsGarden", SG]].map(([id, c]) => (
+    {[["MasteriGrandCoast", GC], ["MasteriGrandCoastKieuNga", GC_KN], ["LumiereOrientPearl", OP], ["LumiereEssencePeak", EP], ["HanoiSeasonsGarden", SG]].map(([id, c]) => (
       <Composition key={id as string} id={id as string} component={() => <ProjectFly c={c as typeof GC} />}
         durationInFrames={projectFrames(c as typeof GC)} fps={30} width={1080} height={1920} />
     ))}

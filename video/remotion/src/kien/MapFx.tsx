@@ -464,8 +464,8 @@ export const DipBlack: React.FC<{ len?: number }> = ({ len = 6 }) => {
 /** MF18: khối nhà 3D theo đúng hình chiếu bằng (đa giác bất kỳ – chữ L, Z, Y…). pts theo toạ độ bản đồ, h = chiều cao px bản đồ. */
 export const Prism3D: React.FC<{
   pts: [number, number][]; h: number; start?: number; dur?: number;
-  facade?: string; line?: string; roof?: string; glow?: string;
-}> = ({ pts, h, start = 0, dur = 24, facade = "#6e625a", line = "rgba(245,238,228,.7)", roof = "#4a423c", glow = "#E9C46A" }) => {
+  facade?: string; line?: string; roof?: string; glow?: string; pilaster?: string;
+}> = ({ pts, h, start = 0, dur = 24, facade = "#6e625a", line = "rgba(245,238,228,.7)", roof = "#4a423c", glow = "#E9C46A", pilaster = "rgba(255,255,255,.18)" }) => {
   const f = useCurrentFrame() - start;
   const p = f < 0 ? 0 : interpolate(f, [0, dur], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   if (p <= 0) return null;
@@ -485,7 +485,7 @@ export const Prism3D: React.FC<{
           <div key={i} style={{ position: "absolute", left: a[0] - minx, top: a[1] - miny, width: len + 0.4, height: H, transformOrigin: "0 0",
             transform: `rotate(${ang}deg) rotateX(90deg)`, filter: `brightness(${shade})`, backfaceVisibility: "visible",
             background: `repeating-linear-gradient(0deg, ${line} 0 0.9px, transparent 0.9px 3.1px),
-              repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 0.8px, transparent 0.8px 6px), ${facade}` }} />
+              repeating-linear-gradient(90deg, ${pilaster} 0 0.8px, transparent 0.8px 6px), ${facade}` }} />
         );
       })}
       <div style={{ position: "absolute", inset: 0, background: roof, transform: `translateZ(${H}px)`,

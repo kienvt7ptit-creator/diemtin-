@@ -193,3 +193,14 @@ export const SG: ProjectConfig = {
   newsRatio: 960 / 432,
   dur: [6.82, 5.05, 8.16, 5.12, 11.03, 9.73, 5.02],
 };
+
+// Masteri Grand Coast – bản Kiều Nga: giọng nữ AI (ElevenLabs "Thắm – nữ miền Bắc"), khối tháp màu như phối cảnh
+// (thân xám than, khung đồng nâu, kính sáng ấm), chữ mờ chạy + CTA số Kiều Nga.
+export const GC_KN: ProjectConfig = {
+  ...GC,
+  voiceKey: "gc_nu",
+  dur: [7.1, 7.72, 11.32, 7.58, 9.63, 11.18, 5.13],
+  brand: { name: "Kiều Nga", phone: "0984 071 812" },
+  parcelStyle: { fill: "#EAD9BE", fillOpacity: 0.28 },
+  towerStyle: { facade: "#4a403c", line: "rgba(232,214,190,.62)", pilaster: "rgba(176,146,118,.9)", roof: "#8f7563", glow: "#F1DCC0" },
+};
