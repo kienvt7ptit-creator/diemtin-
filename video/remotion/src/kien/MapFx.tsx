@@ -490,7 +490,7 @@ export const Prism3D: React.FC<{
               crown && `linear-gradient(180deg, transparent calc(100% - 7px), ${crown} calc(100% - 7px), ${crown} calc(100% - 4px), transparent calc(100% - 4px), transparent calc(100% - 2px), ${crown} calc(100% - 2px))`,
               accent && `repeating-linear-gradient(90deg, transparent 0 9px, ${accent} 9px 10.6px, transparent 10.6px 18px)`,
               `repeating-linear-gradient(0deg, ${line} 0 0.9px, ${glass ?? "transparent"} 0.9px 2.4px, transparent 2.4px 3.1px)`,
-              `repeating-linear-gradient(90deg, ${pilaster} 0 0.8px, transparent 0.8px 4.5px)`, facade].filter(Boolean).join(",") }} />
+              !accent && `repeating-linear-gradient(90deg, ${pilaster} 0 0.8px, transparent 0.8px 4.5px)`, facade].filter(Boolean).join(",") }} />
         );
       })}
       <div style={{ position: "absolute", inset: 0, background: roof, transform: `translateZ(${H}px)`,
