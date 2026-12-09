@@ -465,7 +465,9 @@ export const DipBlack: React.FC<{ len?: number }> = ({ len = 6 }) => {
 export const Prism3D: React.FC<{
   pts: [number, number][]; h: number; start?: number; dur?: number;
   facade?: string; line?: string; roof?: string; glow?: string; pilaster?: string;
-}> = ({ pts, h, start = 0, dur = 24, facade = "#6e625a", line = "rgba(245,238,228,.7)", roof = "#4a423c", glow = "#E9C46A", pilaster = "rgba(255,255,255,.18)" }) => {
+  /** glass: dải kính giữa các sàn (vd. vàng ấm = đèn sáng); crown: viền vương miện vàng ở đỉnh; accent: sọc dọc vàng thưa */
+  glass?: string; crown?: string; accent?: string;
+}> = ({ pts, h, start = 0, dur = 24, facade = "#6e625a", line = "rgba(245,238,228,.7)", roof = "#4a423c", glow = "#E9C46A", pilaster = "rgba(255,255,255,.18)", glass, crown, accent }) => {
   const f = useCurrentFrame() - start;
   const p = f < 0 ? 0 : interpolate(f, [0, dur], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   if (p <= 0) return null;
@@ -484,8 +486,11 @@ export const Prism3D: React.FC<{
         return (
           <div key={i} style={{ position: "absolute", left: a[0] - minx, top: a[1] - miny, width: len + 0.4, height: H, transformOrigin: "0 0",
             transform: `rotate(${ang}deg) rotateX(90deg)`, filter: `brightness(${shade})`, backfaceVisibility: "visible",
-            background: `repeating-linear-gradient(0deg, ${line} 0 0.9px, transparent 0.9px 3.1px),
-              repeating-linear-gradient(90deg, ${pilaster} 0 0.8px, transparent 0.8px 6px), ${facade}` }} />
+            background: [
+              crown && `linear-gradient(180deg, transparent calc(100% - 7px), ${crown} calc(100% - 7px), ${crown} calc(100% - 4px), transparent calc(100% - 4px), transparent calc(100% - 2px), ${crown} calc(100% - 2px))`,
+              accent && `repeating-linear-gradient(90deg, transparent 0 9px, ${accent} 9px 10.6px, transparent 10.6px 18px)`,
+              `repeating-linear-gradient(0deg, ${line} 0 0.9px, ${glass ?? "transparent"} 0.9px 2.4px, transparent 2.4px 3.1px)`,
+              `repeating-linear-gradient(90deg, ${pilaster} 0 0.8px, transparent 0.8px 4.5px)`, facade].filter(Boolean).join(",") }} />
         );
       })}
       <div style={{ position: "absolute", inset: 0, background: roof, transform: `translateZ(${H}px)`,
