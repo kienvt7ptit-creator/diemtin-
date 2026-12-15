@@ -9,7 +9,7 @@ const FPS = 30;
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const RATE = 1.1;
 // Các đoạn giữ lại trong nguồn (giây) – trùng với voice.wav
-const P = [{ a: 0.85, b: 4.95 }, { a: 5.35, b: 8.12 }, { a: 8.62, b: 21.62 }, { a: 22.3, b: 38.6 }];
+const P = [{ a: 0.85, b: 3.74 }, { a: 5.35, b: 8.12 }, { a: 8.62, b: 21.62 }, { a: 22.3, b: 38.6 }];
 const segStart = (i: number) => P.slice(0, i).reduce((s, x) => s + (x.b - x.a), 0) / RATE;
 /** giây nguồn → khung hình output */
 const O = (t: number) => {
@@ -34,8 +34,8 @@ const CAP: [number, string][] = [
   [36.18, "*CHÚC MỪNG* CƯ DÂN"], [37.28, "*MASTERI LAKESIDE* NHA!"],
 ];
 
-const Caption: React.FC = () => {
-  const fr = useCurrentFrame();
+const Caption: React.FC<{ off: number }> = ({ off }) => {
+  const fr = useCurrentFrame() + off;
   let idx = -1;
   for (let i = 0; i < CAP.length; i++) if (fr >= O(CAP[i][0])) idx = i;
   if (idx < 0) return null;
@@ -53,11 +53,11 @@ const Caption: React.FC = () => {
 };
 
 // Hook đỏ – đập vào khung (scale), glow nhịp, không rung
-const Hook: React.FC<{ dur: number }> = ({ dur }) => {
+const Hook: React.FC<{ dur: number; second: number }> = ({ dur, second }) => {
   const fr = useCurrentFrame();
-  const a = interpolate(fr, [0, 6], [1.7, 1], { ...cl, easing: Easing.out(Easing.cubic) });
-  const b = interpolate(fr - 8, [0, 6], [1.7, 1], { ...cl, easing: Easing.out(Easing.cubic) });
-  const oa = interpolate(fr, [0, 3], [0, 1], cl), ob = interpolate(fr - 8, [0, 3], [0, 1], cl);
+  const punch = (t: number) => interpolate(t, [0, 5, 9], [2.3, 0.94, 1], { ...cl, easing: Easing.out(Easing.cubic) });
+  const a = punch(fr), b = punch(fr - second);
+  const oa = interpolate(fr, [0, 2], [0, 1], cl), ob = interpolate(fr - second, [0, 2], [0, 1], cl);
   const out = interpolate(fr, [dur - 5, dur], [1, 0], cl);
   const glow = 0.55 + 0.45 * Math.sin(fr / 4);
   const red: React.CSSProperties = { fontFamily: "Montserrat", fontWeight: 900, color: "#e8202a", WebkitTextStroke: "9px #fff", paintOrder: "stroke fill",
@@ -125,7 +125,7 @@ const Pearl: React.FC<{ len: number }> = ({ len }) => {
 
 export const LakesideDen: React.FC = () => {
   const fr = useCurrentFrame();
-  const hookEnd = O(4.95);
+  const hookEnd = O(3.74);
   const B1 = [O(8.62), O(12.95)], B2 = [O(12.95), O(21.62)], B4 = [O(22.3), O(24.85)], B3 = [O(26.95), O(32.45)];
   const music = interpolate(fr, [0, 10, LK_FRAMES - 30, LK_FRAMES], [0, 0.07, 0.07, 0], cl);
   return (
@@ -139,9 +139,8 @@ export const LakesideDen: React.FC = () => {
       <Sequence from={B4[0]} durationInFrames={B4[1] - B4[0]}><Aerial len={B4[1] - B4[0]} from={120} kicker="OCEAN PARK 1" keyword="ĐANG THỬ ĐÈN" /></Sequence>
       <Sequence from={B2[0]} durationInFrames={B2[1] - B2[0]}><Drawing len={B2[1] - B2[0]} chipAt={O(18.16) - B2[0]} /></Sequence>
       <Sequence from={B3[0]} durationInFrames={B3[1] - B3[0]}><Pearl len={B3[1] - B3[0]} /></Sequence>
-      <Sequence durationInFrames={hookEnd}><Hook dur={hookEnd} /></Sequence>
-      <Caption />
-      {fr >= hookEnd && <Img src={staticFile("gcp/logo.png")} style={{ position: "absolute", top: 238, right: 20, width: 300 }} />}
+      <Sequence durationInFrames={hookEnd + 20}><Hook dur={hookEnd + 20} second={O(3.02)} /></Sequence>
+      <Sequence from={hookEnd + 20}><Caption off={hookEnd + 20} /></Sequence>
       <Audio src={staticFile("lk/voice.wav")} />
       <Audio src={staticFile("music/miracle.mp3")} volume={music} />
       <Sequence from={0}><Audio src={staticFile("gcp/boom.wav")} volume={0.55} /></Sequence>
