@@ -11,6 +11,7 @@ import { ProjectFly, projectFrames } from "./masterise/ProjectFly";
 import { GC, OP, EP, SG, GC_KN } from "./masterise/configs";
 import { SG3, SG3_FRAMES } from "./masterise/SG3";
 import { SG4, SG4_FRAMES } from "./masterise/SG4";
+import { LakesideDen, LK_FRAMES } from "./lk/LakesideDen";
 import { TheGrand, TG_FRAMES } from "./can/TheGrand";
 import { NinhGiap, NG_FRAMES } from "./ng/NinhGiap";
 
@@ -61,6 +62,7 @@ export const Root: React.FC = () => (
     <Composition id="GamudaCP" component={GamudaCP} durationInFrames={GAMUDA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HanoiSeasonsGardenV3" component={SG3} durationInFrames={SG3_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HanoiSeasonsGardenV4" component={SG4} durationInFrames={SG4_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LakesideDen" component={LakesideDen} durationInFrames={LK_FRAMES} fps={30} width={1080} height={1920} />
     {[["MasteriGrandCoast", GC], ["MasteriGrandCoastKieuNga", GC_KN], ["LumiereOrientPearl", OP], ["LumiereEssencePeak", EP], ["HanoiSeasonsGarden", SG]].map(([id, c]) => (
       <Composition key={id as string} id={id as string} component={() => <ProjectFly c={c as typeof GC} />}
         durationInFrames={projectFrames(c as typeof GC)} fps={30} width={1080} height={1920} />
