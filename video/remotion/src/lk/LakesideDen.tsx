@@ -60,6 +60,31 @@ const Sat: React.FC<{ len: number }> = ({ len }) => {
 
 const fadeIn = (fr: number) => interpolate(fr, [0, 6], [0, 1], cl);
 
+// B-roll thu nhỏ thành khung trên đầu (không che mặt) – bắt đầu từ full màn hình rồi co lại trong 9 khung
+const INSET = { left: 230, top: 240, w: 620, h: 350 };
+const Inset: React.FC<{ len: number; label: string; h?: number; children: React.ReactNode }> = ({ len, label, h = INSET.h, children }) => {
+  const w = Math.round(h * 16 / 9), left = (1080 - w) / 2;
+  const fr = useCurrentFrame();
+  const k = interpolate(fr, [0, 9], [0, 1], { ...cl, easing: Easing.inOut(Easing.cubic) });
+  const L = (a: number, b: number) => a + (b - a) * k;
+  const out = interpolate(fr, [len - 6, len], [1, 0], cl);
+  const pill = interpolate(fr, [8, 14], [0, 1], cl) * out;
+  return (
+    <>
+      <div style={{ position: "absolute", left: L(0, left), top: L(0, INSET.top), width: L(1080, w), height: L(1920, h), overflow: "hidden",
+        borderRadius: L(0, 22), border: `${L(0, 5)}px solid #fff`, boxShadow: `0 18px 50px rgba(0,0,0,${0.55 * k})`, opacity: out,
+        transform: `scale(${interpolate(fr, [len - 6, len], [1, 0.9], cl)})`, background: "#000" }}>
+        {children}
+      </div>
+      <div style={{ position: "absolute", left, width: w, top: INSET.top + h - 62, textAlign: "center", opacity: pill }}>
+        <span style={{ background: "#FFD60A", color: "#111", fontFamily: "Montserrat", fontWeight: 900, fontSize: 34, padding: "8px 22px", borderRadius: 10,
+          boxShadow: "0 6px 16px rgba(0,0,0,.45)" }}>{label}</span>
+      </div>
+    </>
+  );
+};
+const fill: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" };
+
 // B-roll 1 – flycam Masteri Lakeside
 const Aerial: React.FC<{ len: number; from?: number; kicker: string; keyword: string; sub?: string }> = ({ len, from = 0, kicker, keyword, sub }) => {
   const fr = useCurrentFrame();
@@ -112,7 +137,9 @@ const Pearl: React.FC<{ len: number }> = ({ len }) => {
 export const LakesideDen: React.FC = () => {
   const fr = useCurrentFrame();
   const hookEnd = O(4.95);
-  const B1 = [O(8.62), O(12.95)], B2 = [O(12.95), O(21.62)], B4 = [O(22.3), O(24.85)], B3 = [O(26.95), O(32.45)];
+  // Che kín chỉ ở đoạn nguồn có B-roll/chữ dính sẵn; hết đoạn thì co lại thành khung trên đầu
+  const B1 = [O(8.62), O(11.06)], B2 = [O(12.95), O(21.62)], B4 = [O(22.3), O(24.64)], B3 = [O(26.95), O(32.45)];
+  const I1 = [B1[1] - 2, O(12.95)], I4 = [B4[1] - 2, O(26.95)], I3 = [B3[1] - 2, O(35.4)];
   const music = interpolate(fr, [0, 10, LK_FRAMES - 30, LK_FRAMES], [0, 0.07, 0.07, 0], cl);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
@@ -126,6 +153,12 @@ export const LakesideDen: React.FC = () => {
         </Sequence>
       ))}
       <Sequence from={B1[0]} durationInFrames={B1[1] - B1[0]}><Sat len={B1[1] - B1[0]} /></Sequence>
+      <Sequence from={I1[0]} durationInFrames={I1[1] - I1[0]}><Inset len={I1[1] - I1[0]} label="OCEAN PARK 1">
+        <Img src={staticFile("m4/op_z17.jpg")} style={{ ...fill, transformOrigin: "66% 68%", transform: "scale(1.75)" }} /></Inset></Sequence>
+      <Sequence from={I4[0]} durationInFrames={I4[1] - I4[0]}><Inset len={I4[1] - I4[0]} label="ĐANG THỬ ĐÈN">
+        <OffthreadVideo src={staticFile("lk/aerial.mp4")} startFrom={120 + (B4[1] - B4[0]) - 2} muted style={fill} /></Inset></Sequence>
+      <Sequence from={I3[0]} durationInFrames={I3[1] - I3[0]}><Inset len={I3[1] - I3[0]} h={290} label="LUMIÈRE ORIENT PEARL">
+        <Img src={staticFile("m4/op_img3.jpg")} style={fill} /></Inset></Sequence>
       <Sequence from={B4[0]} durationInFrames={B4[1] - B4[0]}><Aerial len={B4[1] - B4[0]} from={120} kicker="OCEAN PARK 1" keyword="ĐANG THỬ ĐÈN" /></Sequence>
       <Sequence from={B2[0]} durationInFrames={B2[1] - B2[0]}><Drawing len={B2[1] - B2[0]} chipAt={O(18.16) - B2[0]} /></Sequence>
       <Sequence from={B3[0]} durationInFrames={B3[1] - B3[0]}><Pearl len={B3[1] - B3[0]} /></Sequence>
