@@ -22,25 +22,24 @@ const O = (t: number) => {
 };
 export const LK_FRAMES = O(99) + 12;
 
-// Hook đỏ to trên đầu – lần 1 bình thường, lần 2 (second2) đập lại mạnh + chuyển vàng
+// Hook trên đầu – chữ trắng đậm + khối vàng, lần 2 (second2) đập lại mạnh hơn
 const Hook: React.FC<{ dur: number; second: number; second2: number }> = ({ dur, second, second2 }) => {
   const fr = useCurrentFrame();
-  const punch = (t: number, k = 2.3) => interpolate(t, [0, 5, 9], [k, 0.94, 1], { ...cl, easing: Easing.out(Easing.cubic) });
+  const punch = (t: number, k = 2.0) => interpolate(t, [0, 5, 9], [k, 0.96, 1], { ...cl, easing: Easing.out(Easing.cubic) });
   const a = punch(fr), b = punch(fr - second);
-  const again = fr >= second2 ? punch(fr - second2, 1.6) : 1;
+  const again = fr >= second2 ? punch(fr - second2, 1.5) : 1;
   const oa = interpolate(fr, [0, 2], [0, 1], cl), ob = interpolate(fr - second, [0, 2], [0, 1], cl);
   const out = interpolate(fr, [dur - 6, dur], [1, 0], cl);
-  const hot = fr >= second2;
-  const glow = 0.55 + 0.45 * Math.sin(fr / 4);
-  const red: React.CSSProperties = { fontFamily: "Montserrat", fontWeight: 900, color: "#e8202a", WebkitTextStroke: "12px #fff", paintOrder: "stroke fill",
-    textShadow: `0 0 ${20 + 18 * glow}px rgba(232,32,42,${0.55 + 0.35 * glow}), 0 8px 18px rgba(0,0,0,.65)`, lineHeight: 1.0, display: "block" };
+  const shadow = "0 4px 10px rgba(0,0,0,.55), 0 10px 40px rgba(0,0,0,.45)";
   return (
-    <div style={{ position: "absolute", top: 262, left: 30, width: 900, textAlign: "center", opacity: out, transform: `scale(${again})`, transformOrigin: "50% 40%" }}>
-      <span style={{ fontFamily: "Great Vibes", fontSize: 96, color: "#fff", textShadow: "0 3px 12px #000", position: "absolute", left: 10, top: -40,
-        transform: "rotate(-8deg)", opacity: oa, zIndex: 2 }}>Ai nói</span>
-      <span style={{ ...red, fontSize: 176, opacity: oa, transform: `scale(${a})` }}>LAKESIDE</span>
-      <span style={{ ...red, fontSize: 102, whiteSpace: "nowrap", marginLeft: -30, marginRight: -30, opacity: ob, transform: `scale(${b})`, color: hot ? "#FFD60A" : "#e8202a",
-        WebkitTextStroke: hot ? "12px #000" : "12px #fff" }}>KHÔNG CÓ ĐÈN?</span>
+    <div style={{ position: "absolute", top: 250, left: 30, width: 900, textAlign: "center", opacity: out, transform: `scale(${again})`, transformOrigin: "50% 40%" }}>
+      <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 56, letterSpacing: 12, color: "#fff", textShadow: shadow, opacity: oa }}>AI NÓI</div>
+      <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 168, lineHeight: 1, letterSpacing: -2, color: "#fff", textShadow: shadow,
+        opacity: oa, transform: `scale(${a})` }}>LAKESIDE</div>
+      <div style={{ marginTop: 14, opacity: ob, transform: `scale(${b}) rotate(-2deg)` }}>
+        <span style={{ display: "inline-block", background: "#FFD60A", color: "#111", fontFamily: "Montserrat", fontWeight: 900, fontSize: 84,
+          lineHeight: 1, padding: "14px 30px 16px", borderRadius: 14, boxShadow: "0 10px 30px rgba(0,0,0,.45)", whiteSpace: "nowrap" }}>KHÔNG CÓ ĐÈN?</span>
+      </div>
     </div>
   );
 };
