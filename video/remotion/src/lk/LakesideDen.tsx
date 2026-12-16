@@ -10,7 +10,9 @@ const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const RATE = 1.1;
 // Các đoạn giữ lại trong nguồn (giây) – trùng với voice.wav
 const P = [{ a: 0.85, b: 4.95 }, { a: 5.35, b: 8.12 }, { a: 8.62, b: 21.62 }, { a: 22.3, b: 38.6 }];
-const segStart = (i: number) => P.slice(0, i).reduce((s, x) => s + (x.b - x.a), 0) / RATE;
+// Sau câu hook lần 2: dừng hình + tiếng meme "cay thế nhờ" (GAP giây)
+const GAP = 1.75;
+const segStart = (i: number) => P.slice(0, i).reduce((s, x) => s + (x.b - x.a), 0) / RATE + (i >= 1 ? GAP : 0);
 /** giây nguồn → khung hình output */
 const O = (t: number) => {
   for (let i = 0; i < P.length; i++) {
@@ -138,6 +140,7 @@ const Pearl: React.FC<{ len: number }> = ({ len }) => {
 export const LakesideDen: React.FC = () => {
   const fr = useCurrentFrame();
   const hookEnd = O(4.95);
+  const G = Math.round(GAP * FPS);
   // Che kín chỉ ở đoạn nguồn có B-roll/chữ dính sẵn; hết đoạn thì co lại thành khung trên đầu
   const B1 = [O(8.62), O(11.06)], B2 = [O(12.95), O(21.62)], B3 = [O(26.95), O(32.45)];
   const I1 = [B1[1] - 2, O(12.95)], I4 = [O(22.3) + 4, O(26.95)], I3 = [B3[1] - 2, O(35.4)];
@@ -147,7 +150,7 @@ export const LakesideDen: React.FC = () => {
       {P.map((p, i) => (
         <Sequence key={i} from={Math.round(segStart(i) * FPS)} durationInFrames={Math.round(((p.b - p.a) / RATE) * FPS) + 1}>
           {i === 0 ? (
-            <AbsoluteFill style={{ transformOrigin: "52% 36%", transform: `scale(${interpolate(fr, [O(3.82), O(3.82) + 3], [1, 2], { ...cl, easing: Easing.out(Easing.cubic) })})` }}>
+            <AbsoluteFill style={{ transformOrigin: "52% 36%", transform: `scale(${interpolate(fr, [O(3.82), O(3.82) + 3], [1, 1.5], { ...cl, easing: Easing.out(Easing.cubic) })})` }}>
               <OffthreadVideo src={staticFile("lk/src_clean.mp4")} startFrom={Math.round(p.a * FPS)} playbackRate={RATE} muted />
             </AbsoluteFill>
           ) : <OffthreadVideo src={staticFile("lk/src_clean.mp4")} startFrom={Math.round(p.a * FPS)} playbackRate={RATE} muted />}
@@ -162,12 +165,19 @@ export const LakesideDen: React.FC = () => {
         <Img src={staticFile("m4/op_img3.jpg")} style={fill} /></Inset></Sequence>
       <Sequence from={B2[0]} durationInFrames={B2[1] - B2[0]}><Drawing len={B2[1] - B2[0]} chipAt={O(18.16) - B2[0]} /></Sequence>
       <Sequence from={B3[0]} durationInFrames={B3[1] - B3[0]}><Pearl len={B3[1] - B3[0]} /></Sequence>
-      <Sequence durationInFrames={hookEnd + 8}><Hook dur={hookEnd + 8} second={O(3.02)} second2={O(3.82)} /></Sequence>
-      <Audio src={staticFile("lk/voice.wav")} />
+      <Sequence from={hookEnd} durationInFrames={G}>
+        <AbsoluteFill style={{ transformOrigin: "52% 36%", transform: `scale(${interpolate(fr - hookEnd, [0, 2, 5], [1.5, 1.78, 1.7], { ...cl, easing: Easing.out(Easing.cubic) })})` }}>
+          <Img src={staticFile("lk/freeze.jpg")} style={{ width: "100%", height: "100%" }} />
+        </AbsoluteFill>
+      </Sequence>
+      <Sequence from={hookEnd + 1}><Audio src={staticFile("lk/cay.wav")} volume={0.7} /></Sequence>
+      <Sequence durationInFrames={hookEnd + G + 6}><Hook dur={hookEnd + G + 6} second={O(3.02)} second2={O(3.82)} /></Sequence>
+      <Sequence durationInFrames={hookEnd}><Audio src={staticFile("lk/voice.wav")} /></Sequence>
+      <Sequence from={hookEnd + G}><Audio src={staticFile("lk/voice.wav")} startFrom={hookEnd} /></Sequence>
       <Audio src={staticFile("music/miracle.mp3")} volume={music} />
       <Sequence from={0}><Audio src={staticFile("gcp/boom.wav")} volume={0.55} /></Sequence>
       <Sequence from={O(3.82)}><Audio src={staticFile("gcp/boom.wav")} volume={0.6} /></Sequence>
-      {[B1[0], I4[0], B3[0], hookEnd].map((t, i) => <Sequence key={i} from={Math.max(0, t - 4)}><Audio src={staticFile("gcp/whoosh.wav")} volume={0.32} /></Sequence>)}
+      {[B1[0], I4[0], B3[0], hookEnd + G].map((t, i) => <Sequence key={i} from={Math.max(0, t - 4)}><Audio src={staticFile("gcp/whoosh.wav")} volume={0.32} /></Sequence>)}
     </AbsoluteFill>
   );
 };
