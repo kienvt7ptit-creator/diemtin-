@@ -137,6 +137,17 @@ const Pearl: React.FC<{ len: number }> = ({ len }) => {
   );
 };
 
+// Meme lúc dừng hình: ảnh Độ Mixi bật lên trên đầu (không che mắt/miệng)
+const MemeCard: React.FC = () => {
+  const fr = useCurrentFrame();
+  const k = interpolate(fr, [1, 7], [0, 1], { ...cl, easing: Easing.out(Easing.back(1.8)) });
+  return (
+    <div style={{ position: "absolute", left: 175, top: 250, width: 730, transform: `scale(${k}) rotate(-4deg)`, opacity: Math.min(1, k * 2) }}>
+      <Img src={staticFile("lk/mixi.png")} style={{ width: "100%", display: "block", border: "8px solid #fff", borderRadius: 16, boxShadow: "0 18px 50px rgba(0,0,0,.6)" }} />
+    </div>
+  );
+};
+
 export const LakesideDen: React.FC = () => {
   const fr = useCurrentFrame();
   const hookEnd = O(4.95);
@@ -167,11 +178,12 @@ export const LakesideDen: React.FC = () => {
       <Sequence from={B3[0]} durationInFrames={B3[1] - B3[0]}><Pearl len={B3[1] - B3[0]} /></Sequence>
       <Sequence from={hookEnd} durationInFrames={G}>
         <AbsoluteFill style={{ transformOrigin: "52% 36%", transform: `scale(${interpolate(fr - hookEnd, [0, 2, 5], [1.5, 1.78, 1.7], { ...cl, easing: Easing.out(Easing.cubic) })})` }}>
-          <Img src={staticFile("lk/freeze.jpg")} style={{ width: "100%", height: "100%" }} />
+          <Img src={staticFile("lk/freeze.jpg")} style={{ width: "100%", height: "100%", filter: "grayscale(1) contrast(1.15)" }} />
         </AbsoluteFill>
+        <MemeCard />
       </Sequence>
       <Sequence from={hookEnd + 1}><Audio src={staticFile("lk/cay.wav")} volume={0.7} /></Sequence>
-      <Sequence durationInFrames={hookEnd + G + 6}><Hook dur={hookEnd + G + 6} second={O(3.02)} second2={O(3.82)} /></Sequence>
+      <Sequence durationInFrames={hookEnd + 3}><Hook dur={hookEnd + 3} second={O(3.02)} second2={O(3.82)} /></Sequence>
       <Sequence durationInFrames={hookEnd}><Audio src={staticFile("lk/voice.wav")} /></Sequence>
       <Sequence from={hookEnd + G}><Audio src={staticFile("lk/voice.wav")} startFrom={hookEnd} /></Sequence>
       <Audio src={staticFile("music/miracle.mp3")} volume={music} />
