@@ -62,18 +62,19 @@ const fadeIn = (fr: number) => interpolate(fr, [0, 6], [0, 1], cl);
 
 // B-roll thu nhỏ thành khung trên đầu (không che mặt) – bắt đầu từ full màn hình rồi co lại trong 9 khung
 const INSET = { left: 230, top: 240, w: 620, h: 350 };
-const Inset: React.FC<{ len: number; label: string; h?: number; children: React.ReactNode }> = ({ len, label, h = INSET.h, children }) => {
+const Inset: React.FC<{ len: number; label: string; h?: number; pop?: boolean; children: React.ReactNode }> = ({ len, label, h = INSET.h, pop, children }) => {
   const w = Math.round(h * 16 / 9), left = (1080 - w) / 2;
   const fr = useCurrentFrame();
-  const k = interpolate(fr, [0, 9], [0, 1], { ...cl, easing: Easing.inOut(Easing.cubic) });
+  const k = pop ? 1 : interpolate(fr, [0, 9], [0, 1], { ...cl, easing: Easing.inOut(Easing.cubic) });
+  const pin = pop ? interpolate(fr, [0, 7], [0, 1], { ...cl, easing: Easing.out(Easing.back(1.6)) }) : 1;
   const L = (a: number, b: number) => a + (b - a) * k;
   const out = interpolate(fr, [len - 6, len], [1, 0], cl);
-  const pill = interpolate(fr, [8, 14], [0, 1], cl) * out;
+  const pill = interpolate(fr, [pop ? 4 : 8, pop ? 10 : 14], [0, 1], cl) * out;
   return (
     <>
       <div style={{ position: "absolute", left: L(0, left), top: L(0, INSET.top), width: L(1080, w), height: L(1920, h), overflow: "hidden",
-        borderRadius: L(0, 22), border: `${L(0, 5)}px solid #fff`, boxShadow: `0 18px 50px rgba(0,0,0,${0.55 * k})`, opacity: out,
-        transform: `scale(${interpolate(fr, [len - 6, len], [1, 0.9], cl)})`, background: "#000" }}>
+        borderRadius: L(0, 22), border: `${L(0, 5)}px solid #fff`, boxShadow: `0 18px 50px rgba(0,0,0,${0.55 * k})`, opacity: out * Math.min(1, pin * 1.5),
+        transform: `scale(${interpolate(fr, [len - 6, len], [1, 0.9], cl) * (0.6 + 0.4 * pin)})`, background: "#000" }}>
         {children}
       </div>
       <div style={{ position: "absolute", left, width: w, top: INSET.top + h - 62, textAlign: "center", opacity: pill }}>
@@ -138,8 +139,8 @@ export const LakesideDen: React.FC = () => {
   const fr = useCurrentFrame();
   const hookEnd = O(4.95);
   // Che kín chỉ ở đoạn nguồn có B-roll/chữ dính sẵn; hết đoạn thì co lại thành khung trên đầu
-  const B1 = [O(8.62), O(11.06)], B2 = [O(12.95), O(21.62)], B4 = [O(22.3), O(24.64)], B3 = [O(26.95), O(32.45)];
-  const I1 = [B1[1] - 2, O(12.95)], I4 = [B4[1] - 2, O(26.95)], I3 = [B3[1] - 2, O(35.4)];
+  const B1 = [O(8.62), O(11.06)], B2 = [O(12.95), O(21.62)], B3 = [O(26.95), O(32.45)];
+  const I1 = [B1[1] - 2, O(12.95)], I4 = [O(22.3) + 4, O(26.95)], I3 = [B3[1] - 2, O(35.4)];
   const music = interpolate(fr, [0, 10, LK_FRAMES - 30, LK_FRAMES], [0, 0.07, 0.07, 0], cl);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
@@ -147,19 +148,18 @@ export const LakesideDen: React.FC = () => {
         <Sequence key={i} from={Math.round(segStart(i) * FPS)} durationInFrames={Math.round(((p.b - p.a) / RATE) * FPS) + 1}>
           {i === 0 ? (
             <AbsoluteFill style={{ transformOrigin: "52% 36%", transform: `scale(${interpolate(fr, [O(3.82), O(3.82) + 3], [1, 2], { ...cl, easing: Easing.out(Easing.cubic) })})` }}>
-              <OffthreadVideo src={staticFile("lk/src.mp4")} startFrom={Math.round(p.a * FPS)} playbackRate={RATE} muted />
+              <OffthreadVideo src={staticFile("lk/src_clean.mp4")} startFrom={Math.round(p.a * FPS)} playbackRate={RATE} muted />
             </AbsoluteFill>
-          ) : <OffthreadVideo src={staticFile("lk/src.mp4")} startFrom={Math.round(p.a * FPS)} playbackRate={RATE} muted />}
+          ) : <OffthreadVideo src={staticFile("lk/src_clean.mp4")} startFrom={Math.round(p.a * FPS)} playbackRate={RATE} muted />}
         </Sequence>
       ))}
       <Sequence from={B1[0]} durationInFrames={B1[1] - B1[0]}><Sat len={B1[1] - B1[0]} /></Sequence>
       <Sequence from={I1[0]} durationInFrames={I1[1] - I1[0]}><Inset len={I1[1] - I1[0]} label="OCEAN PARK 1">
         <Img src={staticFile("m4/op_z17.jpg")} style={{ ...fill, transformOrigin: "66% 68%", transform: "scale(1.75)" }} /></Inset></Sequence>
-      <Sequence from={I4[0]} durationInFrames={I4[1] - I4[0]}><Inset len={I4[1] - I4[0]} label="ĐANG THỬ ĐÈN">
-        <OffthreadVideo src={staticFile("lk/aerial.mp4")} startFrom={120 + (B4[1] - B4[0]) - 2} muted style={fill} /></Inset></Sequence>
+      <Sequence from={I4[0]} durationInFrames={I4[1] - I4[0]}><Inset len={I4[1] - I4[0]} pop label="OCP1 ĐANG THỬ ĐÈN">
+        <OffthreadVideo src={staticFile("lk/aerial.mp4")} startFrom={120} muted style={fill} /></Inset></Sequence>
       <Sequence from={I3[0]} durationInFrames={I3[1] - I3[0]}><Inset len={I3[1] - I3[0]} h={290} label="LUMIÈRE ORIENT PEARL">
         <Img src={staticFile("m4/op_img3.jpg")} style={fill} /></Inset></Sequence>
-      <Sequence from={B4[0]} durationInFrames={B4[1] - B4[0]}><Aerial len={B4[1] - B4[0]} from={120} kicker="OCEAN PARK 1" keyword="ĐANG THỬ ĐÈN" /></Sequence>
       <Sequence from={B2[0]} durationInFrames={B2[1] - B2[0]}><Drawing len={B2[1] - B2[0]} chipAt={O(18.16) - B2[0]} /></Sequence>
       <Sequence from={B3[0]} durationInFrames={B3[1] - B3[0]}><Pearl len={B3[1] - B3[0]} /></Sequence>
       <Sequence durationInFrames={hookEnd + 8}><Hook dur={hookEnd + 8} second={O(3.02)} second2={O(3.82)} /></Sequence>
@@ -167,7 +167,7 @@ export const LakesideDen: React.FC = () => {
       <Audio src={staticFile("music/miracle.mp3")} volume={music} />
       <Sequence from={0}><Audio src={staticFile("gcp/boom.wav")} volume={0.55} /></Sequence>
       <Sequence from={O(3.82)}><Audio src={staticFile("gcp/boom.wav")} volume={0.6} /></Sequence>
-      {[B1[0], B4[0], B3[0], hookEnd].map((t, i) => <Sequence key={i} from={Math.max(0, t - 4)}><Audio src={staticFile("gcp/whoosh.wav")} volume={0.32} /></Sequence>)}
+      {[B1[0], I4[0], B3[0], hookEnd].map((t, i) => <Sequence key={i} from={Math.max(0, t - 4)}><Audio src={staticFile("gcp/whoosh.wav")} volume={0.32} /></Sequence>)}
     </AbsoluteFill>
   );
 };
