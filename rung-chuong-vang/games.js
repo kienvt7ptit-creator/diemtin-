@@ -59,7 +59,7 @@ window.SALES_GAMES = [
     "game_description": "10 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 16 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-01-round",
@@ -976,7 +976,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-02-round",
@@ -1900,7 +1900,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-03-round",
@@ -2817,7 +2817,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-04-round",
@@ -3741,7 +3741,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-05-round",
@@ -4665,7 +4665,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-06-round",
@@ -5582,7 +5582,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-07-round",
@@ -6499,7 +6499,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-08-round",
@@ -7416,7 +7416,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-09-round",
@@ -8333,7 +8333,7 @@ window.SALES_GAMES = [
     "game_description": "9 câu Masterise (cột mốc, giải thưởng, hệ sinh thái) · 4 câu dòng sản phẩm · 17 câu 5 dự án (Sky Tower B, Era Landmark, Grand Coast, Hanoi Seasons Garden, Essence Peak).",
     "content_version": "1.0",
     "checked_on": "2026-12-18",
-    "time_limit_seconds": 30,
+    "time_limit_seconds": 15,
     "lessons": [
       {
         "lesson_id": "mas-rcv-de-10-round",
