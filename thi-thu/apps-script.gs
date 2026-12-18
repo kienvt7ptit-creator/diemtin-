@@ -8,7 +8,7 @@
  *      - Thực thi dưới dạng (Execute as): Tôi (Me)
  *      - Ai có quyền truy cập (Who has access): Bất kỳ ai (Anyone)
  *    Bấm Triển khai, cho phép quyền truy cập, rồi copy "URL ứng dụng web" (kết thúc bằng /exec).
- * 4. Dán URL đó vào rung-chuong-vang/config.js.
+ * 4. Dán URL đó vào thi-thu/config.js.
  *
  * Mỗi dòng trong sheet "results" = 1 người x 1 bộ đề, chỉ giữ lượt điểm cao nhất
  * (bằng điểm thì giữ lượt có tổng thời gian trả lời ít hơn).
