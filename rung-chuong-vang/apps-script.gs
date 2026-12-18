@@ -15,7 +15,7 @@
  */
 var SHEET = 'results';
 var HEAD = ['id', 'name', 'courseId', 'points', 'score', 'total', 'timeMs', 'at', 'attempts'];
-var MAX_POINTS = 30 * 1250; // 30 câu x (1000 + thưởng chuỗi tối đa 250)
+var MAX_POINTS = 40 * 1250; // tối đa 40 câu x (1000 + thưởng chuỗi tối đa 250)
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -70,7 +70,7 @@ function doPost(e) {
 
     var courseId = clean_(b.courseId, 60);
     if (!/^[a-z0-9-]+$/.test(courseId)) return json_({ ok: false, error: 'bad course' });
-    var total = num_(b.total, 1, 30);
+    var total = num_(b.total, 1, 40);
     var entry = [id, name, courseId, num_(b.points, 0, MAX_POINTS), num_(b.score, 0, total), total,
                  num_(b.timeMs, 0, total * 30000), Date.now(), 1];
 

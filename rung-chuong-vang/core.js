@@ -77,7 +77,7 @@
     const record=getRecord(state,course,lesson);
     const ids=lesson.quiz.filter(q=>!review||record.answers[q.question_id]===false).map(q=>q.question_id);
     if(!ids.length) throw new Error('Bài này không có câu sai cần ôn.');
-    const durationMs=Math.max(15000,Math.min(120000,(Number(options.seconds)||30)*1000));
+    const durationMs=Math.max(5000,Math.min(120000,(Number(options.seconds)||30)*1000));
     state.session={courseId:course.course_id,lessonId:lesson.lesson_id,review,ids,index:0,answers:[],game:!!options.game,timed:!!options.timed&&!review,durationMs,deadline:options.timed&&!review?Date.now()+durationMs:null,points:0,streak:0,maxStreak:0,qStart:Date.now(),timeMs:0};return state.session;
   }
   function answer(state,course,choiceId){
